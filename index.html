@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aisec — Automated Inspection &amp; Security Testing Platform</title>
+    <title>aisec | Automated Inspection &amp; Security Testing Platform</title>
     <meta
       name="description"
       content="Self-hosted automated application security and performance testing platform with live HTTP/CONNECT proxy capture, SQL injection probing, high-concurrency load testing, and AI-assisted document export."
@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=45d528f9" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=8795a8dd" />
     <script>
       (function () {
         try {
@@ -210,6 +210,12 @@
                         Documentation
                       </a>
                     </div>
+                    <p class="mt-5 text-xs text-gray-500 dark:text-gray-400">
+                      100% open-source by
+                      <a href="https://growth-to.com" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500 underline-offset-2 hover:underline">GrowthTo</a>
+                      ·
+                      <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-500 hover:underline">Contribute on GitHub &rarr;</a>
+                    </p>
                   </div>
                 </div>
 
@@ -235,12 +241,13 @@
                             </span>
                           </div>
                         </div>
-                        <div class="flex items-center gap-2 text-[11px] font-mono">
-                          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
+                        <div class="flex items-center gap-3 text-[11px] font-mono">
+                          <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
                             <span class="size-1.5 rounded-full bg-emerald-500"></span>
                             ScopeGuard Active
                           </span>
-                          <span class="hidden sm:inline-flex rounded-full border border-primary-500/30 bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">
+                          <span class="hidden sm:inline text-gray-300 dark:text-gray-600">·</span>
+                          <span class="hidden sm:inline text-primary-600 dark:text-primary-400 font-semibold">
                             SHOW_REPORTING
                           </span>
                         </div>
@@ -618,10 +625,9 @@
           <section id="workflow" class="py-16 md:py-28 bg-white dark:bg-dark-primary scroll-mt-20 border-y border-gray-100 dark:border-white/5">
             <div class="wrapper">
               <div class="max-w-2xl mx-auto mb-12 text-center">
-                <div class="inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/8 px-3.5 py-1.5 font-mono text-xs font-medium text-primary-600 dark:text-primary-300 mb-4">
-                  <span class="size-1.5 rounded-full bg-primary-500"></span>
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500 mb-3">
                   How aisec Works · State-Driven Pipeline
-                </div>
+                </p>
                 <h2 class="mb-3 font-bold text-center text-gray-800 dark:text-white/90 text-3xl md:text-title-lg">
                   End-to-End Automated <span class="text-primary-500">Scan Flow</span>
                 </h2>
@@ -631,25 +637,25 @@
               </div>
 
               <!-- State Machine Flow Strip -->
-              <div class="max-w-[72rem] mx-auto mb-10 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-[#101828] p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono text-[11px]">
-                  <span class="rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 font-semibold text-gray-700 dark:text-gray-200">
+              <div class="max-w-[72rem] mx-auto mb-10 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-[#101828] px-5 py-3.5">
+                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs">
+                  <span class="font-semibold text-gray-700 dark:text-gray-200">
                     1. START_TESTING
                   </span>
                   <span class="text-gray-400">&rarr;</span>
-                  <span class="rounded-full border border-primary-500/30 bg-primary-500/10 px-3 py-1.5 font-semibold text-primary-600 dark:text-primary-300">
+                  <span class="font-semibold text-primary-600 dark:text-primary-300">
                     2. PROCESS_TESTING_PHASE_1
                   </span>
                   <span class="text-gray-400">&rarr;</span>
-                  <span class="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 font-semibold text-amber-700 dark:text-amber-300">
+                  <span class="font-semibold text-amber-600 dark:text-amber-300">
                     3. WAITING_CRUCIAL_KEY (if 401/403)
                   </span>
                   <span class="text-gray-400">&rarr;</span>
-                  <span class="rounded-full border border-primary-500/30 bg-primary-500/10 px-3 py-1.5 font-semibold text-primary-600 dark:text-primary-300">
+                  <span class="font-semibold text-primary-600 dark:text-primary-300">
                     4. PROCESS_TESTING_CONTINUE
                   </span>
                   <span class="text-gray-400">&rarr;</span>
-                  <span class="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span class="font-semibold text-emerald-600 dark:text-emerald-300">
                     5. SHOW_REPORTING
                   </span>
                 </div>
@@ -806,7 +812,7 @@
                       <!-- 1. Discovery -->
                       <div data-tool-panel="discovery" class="grid lg:grid-cols-12 gap-6 items-start">
                         <div class="lg:col-span-5 space-y-3">
-                          <div class="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 font-mono text-xs font-medium text-primary-600 dark:text-primary-300">
+                          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500">
                             Phase 1 · Discovery &amp; Proxy
                           </div>
                           <h3 class="text-lg font-bold text-gray-800 dark:text-white">
@@ -884,7 +890,7 @@
                       <!-- 2. Probing -->
                       <div data-tool-panel="probing" class="hidden grid lg:grid-cols-12 gap-6 items-start">
                         <div class="lg:col-span-5 space-y-3">
-                          <div class="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1 font-mono text-xs font-medium text-orange-600 dark:text-orange-300">
+                          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-orange-500">
                             Phase 2 · LogicRouter + Runners
                           </div>
                           <h3 class="text-lg font-bold text-gray-800 dark:text-white">
@@ -932,7 +938,7 @@
                       <!-- 3. Vault -->
                       <div data-tool-panel="vault" class="hidden grid lg:grid-cols-12 gap-6 items-start">
                         <div class="lg:col-span-5 space-y-3">
-                          <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-600 dark:text-amber-300">
+                          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-500">
                             State · WAITING_CRUCIAL_KEY
                           </div>
                           <h3 class="text-lg font-bold text-gray-800 dark:text-white">
@@ -950,7 +956,7 @@
                             <span class="text-xs font-bold text-gray-800 dark:text-white">
                               Crucial Key Required to Continue Phase 2
                             </span>
-                            <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                            <span class="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-300">
                               401 Triggered
                             </span>
                           </div>
@@ -977,7 +983,7 @@
                       <!-- 4. Load -->
                       <div data-tool-panel="load" class="hidden grid lg:grid-cols-12 gap-6 items-start">
                         <div class="lg:col-span-5 space-y-3">
-                          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-600 dark:text-emerald-300">
+                          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-500">
                             Runner · Load Engine
                           </div>
                           <h3 class="text-lg font-bold text-gray-800 dark:text-white">
@@ -1016,7 +1022,7 @@
                       <!-- 5. Export -->
                       <div data-tool-panel="export" class="hidden grid lg:grid-cols-12 gap-6 items-start">
                         <div class="lg:col-span-5 space-y-3">
-                          <div class="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 font-mono text-xs font-medium text-primary-600 dark:text-primary-300">
+                          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500">
                             Stage 06 · AI Report Builder
                           </div>
                           <h3 class="text-lg font-bold text-gray-800 dark:text-white">
@@ -1100,16 +1106,18 @@
                         </p>
                       </div>
                       <div class="relative">
-                        <div class="flex flex-wrap gap-2 mb-4">
-                          <span class="floating-1 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                        <div class="flex flex-wrap gap-3 mb-4 font-mono text-xs text-white/90">
+                          <span class="floating-1 inline-flex items-center gap-1.5">
                             <span class="size-1.5 rounded-full bg-white"></span>
                             Repeater
                           </span>
-                          <span class="floating-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                          <span class="text-white/40">·</span>
+                          <span class="floating-2 inline-flex items-center gap-1.5">
                             <span class="size-1.5 rounded-full bg-amber-300"></span>
                             Decoder
                           </span>
-                          <span class="floating-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                          <span class="text-white/40">·</span>
+                          <span class="floating-3 inline-flex items-center gap-1.5">
                             <span class="size-1.5 rounded-full bg-emerald-300"></span>
                             Comparer
                           </span>
@@ -1172,7 +1180,7 @@
                   <div id="install" class="lg:col-span-12 scroll-mt-24">
                     <div class="lg:px-12 p-8 bg-gradient-to-br from-[#2C0B14] via-[#1C0D18] to-[#131826] border border-red-500/20 lg:p-12 relative rounded-[20px] h-full grid lg:grid-cols-12 gap-8 items-center">
                       <div class="lg:col-span-6 relative z-10">
-                        <div class="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/15 px-3 py-1 font-mono text-[11px] font-medium text-red-200 mb-4">
+                        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-red-300 mb-3">
                           Pre-Built GHCR Images · Zero Source Build
                         </div>
                         <h3 class="font-bold text-white text-2xl md:text-3xl mb-4">
@@ -1386,38 +1394,65 @@
             </div>
           </section>
 
-          <!-- Donate / Support Open-Source -->
+          <!-- Open Source, Contribute & Donate -->
           <section id="donate" class="py-16 md:py-24 bg-gray-50 dark:bg-[#101828] border-t border-gray-200 dark:border-white/5 scroll-mt-20">
             <div class="wrapper">
-              <div class="max-w-[56rem] mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                  <div class="inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/8 px-3.5 py-1.5 font-mono text-xs font-medium text-primary-600 dark:text-primary-300 mb-4">
-                    <span class="size-1.5 rounded-full bg-primary-500"></span>
-                    Support GrowthTo &amp; aisec
-                  </div>
+              <div class="max-w-[56rem] mx-auto space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500 mb-3">
+                    Open-Source · Contribute &amp; Support
+                  </p>
                   <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90 mb-3">
-                    Back Continued Development
+                    Built Open-Source — Contribute or Support GrowthTo
                   </h2>
                   <p class="text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-6">
-                    aisec is built and maintained independently by <strong class="text-gray-800 dark:text-white">GrowthTo</strong>. If this workbench saves your team hours during self-hosted testing, consider supporting ongoing releases.
+                    <strong class="text-gray-800 dark:text-white">aisec</strong> is 100% open-source and maintained by <strong class="text-gray-800 dark:text-white">GrowthTo</strong>. Contributions via pull requests, bug reports, scanner improvements, and documentation are always welcome—or support development directly below.
                   </p>
+                </div>
+
+                <!-- Open-Source Contribute Banner -->
+                <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                  <div class="space-y-1.5">
+                    <div class="font-mono text-xs font-semibold text-primary-500">OPEN SOURCE ON GITHUB</div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                      Inspect the Source &amp; Contribute Pull Requests
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-6 max-w-xl">
+                      Fork <code class="font-mono text-gray-700 dark:text-gray-200">khidir05/aisec</code>, open issues, propose new rules, or help improve installers and runners for the community.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a
+                      href="https://github.com/khidir05/aisec"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 px-5 py-2.5 text-sm font-medium text-white transition"
+                    >
+                      Contribute on GitHub
+                    </a>
+                    <a
+                      href="https://github.com/khidir05/aisec/issues"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-700 px-4 py-2.5 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-500 hover:text-primary-500 transition"
+                    >
+                      Open Issue / PR
+                    </a>
+                  </div>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6">
                   <!-- PayPal Card -->
                   <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 sm:p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                      <div class="flex items-center justify-between gap-3">
-                        <div class="inline-flex items-center gap-2.5">
-                          <span class="inline-flex size-10 items-center justify-center rounded-xl bg-[#003087]/10 text-[#003087] dark:bg-[#0070BA]/20 dark:text-[#60A5FA]">
-                            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z" /></svg>
-                          </span>
-                          <div>
-                            <div class="text-base font-bold text-gray-800 dark:text-white">PayPal Balance</div>
-                            <div class="text-xs text-gray-500 dark:text-gray-400">Direct PayPal transfer or card checkout</div>
-                          </div>
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#003087]/10 text-[#003087] dark:bg-[#0070BA]/20 dark:text-[#60A5FA]">
+                          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z" /></svg>
+                        </span>
+                        <div>
+                          <div class="text-base font-bold text-gray-800 dark:text-white">PayPal Balance</div>
+                          <div class="text-xs text-gray-500 dark:text-gray-400">Direct PayPal transfer or card checkout</div>
                         </div>
-                        <span class="rounded-full bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-blue-600 dark:text-blue-300">PayPal</span>
                       </div>
 
                       <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -1441,27 +1476,27 @@
                   <!-- Google Pay Card -->
                   <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 sm:p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                      <div class="flex items-center justify-between gap-3">
-                        <div class="inline-flex items-center gap-2.5">
-                          <span class="inline-flex size-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-white/10">
-                            <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
-                              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
-                              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6.01-2.19-7-5.14H1.01v3.14C3.05 21.22 7.24 24 12 24Z" />
-                              <path fill="#FBBC05" d="M5 14.03a7.17 7.17 0 0 1 0-4.06V6.83H1.01a11.99 11.99 0 0 0 0 10.34L5 14.03Z" />
-                              <path fill="#EA4335" d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.78 1.01 6.83L5 9.97c.99-2.95 3.75-5.14 7-5.14Z" />
-                            </svg>
-                          </span>
-                          <div>
-                            <div class="text-base font-bold text-gray-800 dark:text-white">Google Pay</div>
-                            <div class="text-xs text-gray-500 dark:text-gray-400">Fast checkout &amp; linked payment methods</div>
-                          </div>
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 dark:bg-white/10">
+                          <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6.01-2.19-7-5.14H1.01v3.14C3.05 21.22 7.24 24 12 24Z" />
+                            <path fill="#FBBC05" d="M5 14.03a7.17 7.17 0 0 1 0-4.06V6.83H1.01a11.99 11.99 0 0 0 0 10.34L5 14.03Z" />
+                            <path fill="#EA4335" d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.78 1.01 6.83L5 9.97c.99-2.95 3.75-5.14 7-5.14Z" />
+                          </svg>
+                        </span>
+                        <div>
+                          <div class="text-base font-bold text-gray-800 dark:text-white">Google Pay</div>
+                          <div class="text-xs text-gray-500 dark:text-gray-400">Payment methods linked to amlabar14@gmail.com</div>
                         </div>
-                        <span class="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">G Pay</span>
                       </div>
 
-                      <p class="text-xs text-gray-500 dark:text-gray-400 leading-5">
-                        Manage your Google Pay payment methods or send support using <code class="font-mono text-gray-700 dark:text-gray-200">growthto354@gmail.com</code> / <code class="font-mono text-gray-700 dark:text-gray-200">amlabar05@outlook.com</code> and confirm via WhatsApp if needed.
-                      </p>
+                      <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <code class="font-mono text-xs text-gray-700 dark:text-gray-200 truncate">amlabar14@gmail.com</code>
+                        <button type="button" data-copy="amlabar14@gmail.com" class="shrink-0 rounded-full bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500 transition">
+                          <span data-copy-label>Copy</span>
+                        </button>
+                      </div>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5">
@@ -1606,6 +1641,7 @@
                       <span class="relative block mb-5 text-sm font-medium text-white/90">GrowthTo &amp; Support</span>
                       <nav class="flex flex-col space-y-3">
                         <a href="/#install" class="text-sm font-normal text-gray-400 transition hover:text-white">Quick Install</a>
+                        <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="text-sm font-normal text-gray-400 transition hover:text-white">Open-Source &amp; Contribute</a>
                         <a href="/contact" class="text-sm font-normal text-gray-400 transition hover:text-white">Contact &amp; Social</a>
                         <a href="/#donate" class="text-sm font-normal text-gray-400 transition hover:text-white">Donate (PayPal / GPay)</a>
                         <a href="/privacy" class="text-sm font-normal text-gray-400 transition hover:text-white">Security &amp; Privacy</a>

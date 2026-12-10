@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=45d528f9" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=8795a8dd" />
     <script>
       (function () {
         try {
@@ -453,7 +453,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">1</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Configure AI &amp; Defaults (<code class="font-mono text-xs">/settings</code>)</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-gray-100 dark:bg-white/5 px-2.5 py-0.5 text-gray-500 dark:text-gray-400">Setup</span>
+                          <span class="font-mono text-[11px] font-semibold text-gray-500 dark:text-gray-400">Setup</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           Set your AI Base URL (e.g. <code class="font-mono text-xs">http://host.docker.internal:11434/v1</code>), optional API key, model, default report language (<code class="font-mono text-xs">id</code> / <code class="font-mono text-xs">en</code>), and verify <code class="font-mono text-xs">LogRedactor</code> and Live Proxy status.
@@ -464,7 +464,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">2</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Start New Scan (<code class="font-mono text-xs">/scans/new</code>)</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">START_TESTING</span>
+                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">START_TESTING</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           Define Project Name, Target URL, and <code class="font-mono text-xs">allowed_scopes</code> (hosts, base URLs, or <code class="font-mono text-xs">*.wildcard</code>). Confirm authorization, toggle engines (Web Scanner, SPA Crawler, Live Proxy, SQL Probe, Load Engine), or paste HAR/XML traffic captures.
@@ -475,7 +475,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">3</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 1 Discovery &amp; Site Map</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">PROCESS_TESTING_PHASE_1</span>
+                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">PROCESS_TESTING_PHASE_1</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           Browser Explorer, Rust fast crawler, Web Scanner, and the Live Proxy (<code class="font-mono text-xs">:17488</code>) map routes and stream live <code class="font-mono text-xs">[HTTP]</code>, <code class="font-mono text-xs">[PAGE]</code>, <code class="font-mono text-xs">[XHR]</code>, and <code class="font-mono text-xs">[CRAWL]</code> events over WebSocket.
@@ -486,7 +486,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-amber-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">4</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Crucial Key Auth Pause / Resume</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-amber-500/15 px-2.5 py-0.5 text-amber-700 dark:text-amber-300">WAITING_CRUCIAL_KEY</span>
+                          <span class="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-300">WAITING_CRUCIAL_KEY</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           When <code class="font-mono text-xs">LogicRouter</code> detects <code class="font-mono text-xs">401</code>/<code class="font-mono text-xs">403</code> or login walls, provide Bearer tokens, cookies, Basic Auth, or login credentials in <strong>Ephemeral</strong> (Redis TTL) or <strong>Persistent</strong> (AES-256-GCM) mode—or skip to continue unauthenticated.
@@ -497,7 +497,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">5</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 2 Probing &amp; Load Test</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">PROCESS_TESTING_CONTINUE</span>
+                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">PROCESS_TESTING_CONTINUE</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           Static assets are skipped while dynamic query, JSON body, and ID-segment endpoints are dispatched to SQL Probe, the Rust Fast Injector, and the Load Engine runner.
@@ -508,7 +508,7 @@ docker compose up --build -d</pre>
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">6</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">DevTools Inspection &amp; Document Export</h3>
-                          <span class="font-mono text-[11px] rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">SHOW_REPORTING</span>
+                          <span class="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">SHOW_REPORTING</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
                           Triage findings in <strong>Issues</strong>, replay/decode/diff HTTP requests in <strong>Network</strong> (Inspector, Repeater, Decoder, Comparer), analyze load percentiles in <strong>Performance</strong>, and export <code class="font-mono text-xs">.md</code>, <code class="font-mono text-xs">.pdf</code>, or <code class="font-mono text-xs">.docx</code> reports.
@@ -721,6 +721,7 @@ docker compose up --build -d</pre>
                       <span class="relative block mb-5 text-sm font-medium text-white/90">GrowthTo &amp; Support</span>
                       <nav class="flex flex-col space-y-3">
                         <a href="/#install" class="text-sm font-normal text-gray-400 transition hover:text-white">Quick Install</a>
+                        <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="text-sm font-normal text-gray-400 transition hover:text-white">Open-Source &amp; Contribute</a>
                         <a href="/contact" class="text-sm font-normal text-gray-400 transition hover:text-white">Contact &amp; Social</a>
                         <a href="/#donate" class="text-sm font-normal text-gray-400 transition hover:text-white">Donate (PayPal / GPay)</a>
                         <a href="/privacy" class="text-sm font-normal text-gray-400 transition hover:text-white">Security &amp; Privacy</a>
