@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=fac92882" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=9d935a71" />
     <script>
       (function () {
         try {
@@ -102,13 +102,14 @@
           <section class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-[#171F2E] py-14 sm:py-20">
             <div class="max-w-[72rem] mx-auto px-5 sm:px-7 relative z-10">
               <div class="max-w-3xl mx-auto text-center">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500 mb-3">
+                  aisec Documentation · Architecture, Concept, PRD &amp; Setup
+                </p>
                 <h1 class="text-3xl sm:text-5xl font-bold text-gray-800 dark:text-white/90 leading-tight mb-4">
                   Deploy, Configure &amp; Run <span class="text-primary-500">aisec</span>
                 </h1>
                 <p class="text-base text-gray-500 dark:text-gray-400 leading-7 max-w-2xl mx-auto">
-                  Everything from supported security &amp; performance engines,
-                  one-line Docker installation, and the 6-stage scan workflow to
-                  findings normalization and safety guardrails.
+                  Complete technical reference covering product concept, system architecture &amp; <code class="font-mono text-sm text-primary-500">ScanState</code> execution flow, Docker installation, functional &amp; non-functional requirements (PRD), and safety guardrails.
                 </p>
               </div>
             </div>
@@ -132,8 +133,14 @@
                       <a href="#overview" data-toc-level="main" class="block -ml-px border-l-2 border-primary-500 pl-4 py-1.5 font-medium text-primary-500 hover:text-primary-500 transition">
                         Overview &amp; Support
                       </a>
+                      <a href="#concept" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                        Product Concept
+                      </a>
+                      <a href="#architecture-flow" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                        Architecture &amp; Flow
+                      </a>
                       <a href="#ports" data-toc-level="sub" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
-                        Default Ports
+                        Services &amp; Ports
                       </a>
                       <a href="#installation" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         Installation
@@ -143,6 +150,9 @@
                       </a>
                       <a href="#how-to-use" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         How to Use
+                      </a>
+                      <a href="#prd" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                        Requirements (PRD)
                       </a>
                       <a href="#findings-notes" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         Findings &amp; Notes
@@ -174,7 +184,7 @@
                         Platform Overview &amp; Supported Ecosystem
                       </h2>
                       <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
-                        <strong class="text-gray-800 dark:text-white">aisec</strong> is a self-hosted automated application security and performance testing platform (<code class="font-mono text-sm text-primary-500">Web + Docker</code>). It brings endpoint discovery, live HTTP/CONNECT proxy interception, SQL injection probing, high-concurrency load testing, and AI-assisted document export into one local-first workbench.
+                        <strong class="text-gray-800 dark:text-white">aisec</strong> is a self-hosted automated application security and performance testing platform (<code class="font-mono text-sm text-primary-500">Web + Docker</code>). It brings endpoint discovery, live HTTP/CONNECT proxy interception, SQL injection probing, load &amp; stress benchmarking, and AI-assisted document export into one local-first workbench.
                       </p>
                     </div>
 
@@ -186,15 +196,15 @@
                         <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Browser Explorer</strong> headless SPA crawler</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Browser Explorer</strong> headless SPA/XHR crawler</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Rust Fast Crawler</strong> (<code class="font-mono">rust-discover</code>)</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Rust Fast Crawler</strong> (<code class="font-mono">POST /run/discover</code>)</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Rust HTTP/CONNECT Proxy</strong> (:17488)</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Rust HTTP/CONNECT Proxy</strong> (<code class="font-mono">aisec-proxy :17488</code>)</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
@@ -209,11 +219,11 @@
                         <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Web Scanner</strong> passive/active + SPA JS spider</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Web Scanner Daemon</strong> passive/active + SPA spider</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">SQL Probe</strong> dynamic parameter SQL scanner</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">SQL Probe</strong> bounded parameter &amp; JSON SQL check</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
@@ -221,7 +231,7 @@
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Load Engine</strong> ramped VUs &amp; p95 metrics</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Load &amp; Stress Engine</strong> ramp/spike VUs, HTTP 429 &amp; p95</span>
                           </li>
                         </ul>
                       </div>
@@ -232,66 +242,272 @@
                         <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Ollama / LM Studio / OpenAI / Gemini</strong></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Ollama / LM Studio / vLLM / Cloud AI</strong></span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">.md, .pdf, .docx</strong> (Indonesian &amp; English)</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">.md, .pdf, .docx</strong> (English &amp; Indonesian)</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <span><strong class="text-gray-700 dark:text-gray-200">Ephemeral</strong> (Redis TTL) &amp; <strong class="text-gray-700 dark:text-gray-200">Persistent</strong> (AES-GCM)</span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Ephemeral</strong> (Redis TTL + wipe) &amp; <strong class="text-gray-700 dark:text-gray-200">Persistent</strong> (AES-GCM)</span>
                           </li>
                           <li class="flex items-start gap-2">
                             <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <span>Linux, macOS &amp; Windows Docker v2</span>
+                            <span>Linux, macOS &amp; Windows Docker Compose v2</span>
                           </li>
                         </ul>
                       </div>
                     </div>
+                  </article>
 
-                    <!-- Default Ports Table -->
+                  <!-- 2. PRODUCT CONCEPT -->
+                  <article id="concept" class="scroll-mt-28 space-y-8 pt-10 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">02 · Product Concept</span>
+                      <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Vision, Target Users &amp; Core Product Pillars
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        Modern web applications, SPAs, and APIs are shipped rapidly, yet security validation and load testing remain fragmented across disconnected CLI tools and proxy GUIs. <strong class="text-gray-800 dark:text-white">aisec</strong> unifies these capabilities into a single, <strong class="text-gray-800 dark:text-white">self-hosted, white-labeled Web + Docker platform</strong> that automates discovery, respects authentication boundaries via an interactive pause-and-resume secret flow, benchmarks performance under concurrent load, and turns verified telemetry into structured audit documents.
+                      </p>
+                    </div>
+
+                    <!-- Target Users -->
+                    <div class="space-y-3">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white">Target Users</h3>
+                      <div class="grid md:grid-cols-3 gap-4">
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-2">
+                          <div class="text-sm font-bold text-gray-800 dark:text-white">Full-Stack &amp; Backend Developers</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-5">
+                            Validate local, staging, or containerized web applications before production release without manually wiring multiple CLI scanners.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-2">
+                          <div class="text-sm font-bold text-gray-800 dark:text-white">QA &amp; Performance Engineers</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-5">
+                            Inspect endpoint discovery, replay requests, and evaluate <code class="font-mono">p90</code>/<code class="font-mono">p95</code> latency, throughput, bandwidth, and rate-limiting (<code class="font-mono">HTTP 429</code>) alongside security checks.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-2">
+                          <div class="text-sm font-bold text-gray-800 dark:text-white">AppSec &amp; DevSecOps Teams</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-5">
+                            Run repeatable, scope-restricted assessments inside private infrastructure while keeping sensitive credentials and findings on-premises.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 6 Core Product Pillars -->
+                    <div class="space-y-3">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white">6 Core Product Pillars</h3>
+                      <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">01 · AUTOMATED 6-STAGE WORKFLOW</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Every scan follows a predictable, observable lifecycle: <code class="font-mono text-gray-700 dark:text-gray-200">Start Testing &rarr; Process Testing &rarr; Inputing Crucial Key &rarr; Process Testing (Continue) &rarr; Show Reporting &rarr; Export Reporting Into Document</code>.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">02 · LOGIC-DRIVEN ROUTING (LOGICROUTER)</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Instead of blindly blasting every URL, <code class="font-mono">aisec</code> inspects Phase 1 responses to distinguish static assets from parameterized data endpoints (<code class="font-mono">GET</code> queries and form/JSON payloads) and pauses automatically when authentication walls appear.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">03 · ZERO-LEAK CRUCIAL KEY HANDLING</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Enforces explicit <strong>Ephemeral</strong> (Redis TTL with forced post-scan wipe) vs. <strong>Persistent</strong> (<code class="font-mono">AES-256-GCM</code> encrypted) modes paired with automatic <code class="font-mono">LogRedactor</code> (<code class="font-mono">***REDACTED***</code>) masking and Rust <code class="font-mono">zeroize</code> memory scrubbing.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">04 · UNIFIED DEVTOOLS WORKBENCH</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Engineers inspect findings, Site Map endpoints, raw headers/snippets, load percentiles, and console logs in one browser-native DevTools UI—complete with built-in <strong>Repeater</strong>, <strong>Decoder</strong> (Base64/URL/Hex), and <strong>Comparer</strong> tools.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">05 · GROUNDED AI DOCUMENT EXPORT</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Pre-test configuration lets users pick any OpenAI-compatible endpoint (Cloud APIs or local host models via Ollama, LM Studio, or vLLM), language (<code class="font-mono">EN</code>/<code class="font-mono">ID</code>), sections, and format (<code class="font-mono">.md</code>, <code class="font-mono">.pdf</code>, <code class="font-mono">.docx</code>) with strict grounding rules.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono text-xs font-semibold text-primary-500">06 · SELF-HOSTED &amp; COLLISION-FREE</div>
+                          <p class="text-xs text-gray-500 dark:text-gray-400 leading-6">
+                            Runs completely inside Docker with uncommon default ports (<code class="font-mono">174xx</code>) and supports one-line installation using pre-built container images (no source code required on target servers) or local <code class="font-mono">Dockerfile</code> builds.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 3. SYSTEM FLOW & ARCHITECTURE -->
+                  <article id="architecture-flow" class="scroll-mt-28 space-y-8 pt-10 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">03 · System Flow &amp; Architecture</span>
+                      <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        End-to-End Execution Flow &amp; Container Architecture
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        <code class="font-mono text-sm">aisec</code> orchestrates every assessment as an explicit, resumable <code class="font-mono text-sm">ScanState</code> state machine executed asynchronously across isolated containers inside the Docker Compose network.
+                      </p>
+                    </div>
+
+                    <!-- ScanState State Machine Box -->
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 sm:p-6 space-y-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
+                          ScanState Machine &amp; Transitions
+                        </h3>
+                        <span class="font-mono text-[11px] text-gray-400">Resumable &amp; Cancellable</span>
+                      </div>
+
+                      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
+                        <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-3.5">
+                          <div class="font-bold text-gray-800 dark:text-white">START_TESTING</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            &rarr; <span class="text-primary-500">PROCESS_TESTING_PHASE_1</span> (Scope &amp; Pre-test Config Validated)
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-3.5">
+                          <div class="font-bold text-primary-500">PROCESS_TESTING_PHASE_1</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            &rarr; <span class="text-amber-500">WAITING_CRUCIAL_KEY</span> (Auth/401/403/Login)<br />
+                            &rarr; <span class="text-emerald-500">PROCESS_TESTING_CONTINUE</span> (No auth or key reused)
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-3.5">
+                          <div class="font-bold text-amber-600 dark:text-amber-300">WAITING_CRUCIAL_KEY</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            &rarr; <span class="text-primary-500">PROCESS_TESTING_CONTINUE</span> (Submitted or Skipped)
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-3.5">
+                          <div class="font-bold text-primary-500">PROCESS_TESTING_CONTINUE</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            &rarr; <span class="text-emerald-500">SHOW_REPORTING</span> (Findings &amp; Metrics Normalized)
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 p-3.5">
+                          <div class="font-bold text-emerald-600 dark:text-emerald-400">SHOW_REPORTING &rarr; EXPORT</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            &rarr; <span class="text-emerald-600 dark:text-emerald-300">EXPORT_REPORTING_INTO_DOCUMENT &rarr; COMPLETED</span>
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-red-500/20 bg-red-50/30 dark:bg-red-950/10 p-3.5">
+                          <div class="font-bold text-red-600 dark:text-red-400">Terminal States</div>
+                          <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 leading-5">
+                            <span class="text-red-500">FAILED</span> (Fatal Error in Phase 1/2)<br />
+                            <span class="text-gray-400">CANCELLED</span> (User Cancelled anytime)
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Container Service Topology Strip -->
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 sm:p-6 space-y-4">
+                      <h3 class="text-sm font-bold text-gray-800 dark:text-white">
+                        Container &amp; Service Interaction Flow
+                      </h3>
+                      <div class="grid sm:grid-cols-2 gap-3 font-mono text-xs text-gray-600 dark:text-gray-300">
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-3.5 space-y-1.5">
+                          <div class="font-bold text-gray-800 dark:text-white">Control &amp; API Plane</div>
+                          <div>Browser (:17400) &harr; Next.js 15 Frontend (<code class="text-primary-500">/api/*</code> Proxy)</div>
+                          <div>Frontend &rarr; FastAPI Backend (:17410 REST + WS)</div>
+                          <div>Backend &harr; PostgreSQL 16 + Redis 7 Broker</div>
+                        </div>
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-3.5 space-y-1.5">
+                          <div class="font-bold text-gray-800 dark:text-white">Execution &amp; Data Plane</div>
+                          <div>Taskiq Worker &rarr; Web Scanner Daemon (:17480)</div>
+                          <div>Worker &rarr; Rust Runners (:17490 <code class="text-primary-500">X-Runner-Token</code>)</div>
+                          <div>Worker &harr; Rust Proxy (:17488/:17489) &amp; AI Endpoint</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Network & Port Allocation Table -->
                     <div id="ports" class="scroll-mt-28 min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 overflow-hidden">
                       <div class="border-b border-gray-200 dark:border-white/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">
-                          Collision-Free Default Ports (174xx Block)
+                          Network &amp; Port Allocation (Collision-Free 174xx Block)
                         </h3>
                         <span class="font-mono text-[11px] text-gray-400 shrink-0">Configurable in .env</span>
                       </div>
                       <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm min-w-[540px]">
+                        <table class="w-full text-left text-sm min-w-[640px]">
                           <thead class="bg-gray-50 dark:bg-white/5 text-xs uppercase text-gray-500 dark:text-gray-400">
                             <tr>
-                              <th class="px-5 py-3">Service</th>
-                              <th class="px-5 py-3">Port</th>
-                              <th class="px-5 py-3">Env Variable</th>
+                              <th class="px-5 py-3">Component</th>
+                              <th class="px-5 py-3">Technology</th>
+                              <th class="px-5 py-3">Internal Port</th>
+                              <th class="px-5 py-3">Host Port</th>
                               <th class="px-5 py-3">Role</th>
                             </tr>
                           </thead>
-                          <tbody class="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-300">
+                          <tbody class="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-300 text-xs">
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Frontend Web UI</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17400</td>
-                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_WEB_PORT</td>
-                              <td class="px-5 py-3 text-xs">Dashboard, ScanStepper &amp; DevTools viewer</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Frontend</td>
+                              <td class="px-5 py-3">Next.js 15 + TypeScript + Tailwind</td>
+                              <td class="px-5 py-3 font-mono">17400</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17400</td>
+                              <td class="px-5 py-3">Web dashboard, DevTools viewer, <code class="font-mono">/api/*</code> server proxy</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Backend FastAPI + WS</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17410</td>
-                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_API_PORT</td>
-                              <td class="px-5 py-3 text-xs">REST API, Taskiq orchestrator &amp; WebSocket logs</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Backend API</td>
+                              <td class="px-5 py-3">Python 3.11 + FastAPI + SQLAlchemy</td>
+                              <td class="px-5 py-3 font-mono">17410</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17410</td>
+                              <td class="px-5 py-3">REST API, WebSocket hub, state orchestration, exporters</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Live Traffic Proxy</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17488</td>
-                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_PROXY_PORT</td>
-                              <td class="px-5 py-3 text-xs">Rust HTTP/CONNECT intercepting proxy</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Worker</td>
+                              <td class="px-5 py-3">Taskiq + Redis broker</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3">Async Phase 1 &amp; Phase 2 execution</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Optional Test Target</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17430</td>
-                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_TEST_TARGET_PORT</td>
-                              <td class="px-5 py-3 text-xs">Sandbox practice target container</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Runners</td>
+                              <td class="px-5 py-3">Rust (Axum + Tokio) + Load &amp; SQL Engines</td>
+                              <td class="px-5 py-3 font-mono">17490</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3">Bounded load/SQL execution, fast HTTP discovery, HAR/XML parser</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Proxy</td>
+                              <td class="px-5 py-3">Rust (Hyper + Tokio + Axum)</td>
+                              <td class="px-5 py-3 font-mono">17488 / 17489</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17488</td>
+                              <td class="px-5 py-3">Live HTTP/CONNECT intercepting proxy + control API</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Web Scanner</td>
+                              <td class="px-5 py-3">Headless Web Scanner Daemon</td>
+                              <td class="px-5 py-3 font-mono">17480</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3">Deep spider, SPA JS crawler, passive &amp; active web scanning</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Database</td>
+                              <td class="px-5 py-3">PostgreSQL 16</td>
+                              <td class="px-5 py-3 font-mono">5432</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3">Persistent scans, findings, network traces, encrypted keys</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Cache / Broker</td>
+                              <td class="px-5 py-3">Redis 7</td>
+                              <td class="px-5 py-3 font-mono">6379</td>
+                              <td class="px-5 py-3 font-mono">&mdash;</td>
+                              <td class="px-5 py-3">Task queue, WebSocket pub/sub, Ephemeral secret TTL vault</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white whitespace-nowrap">Test Target (Opt)</td>
+                              <td class="px-5 py-3">Sandbox Practice App</td>
+                              <td class="px-5 py-3 font-mono">3000</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17430</td>
+                              <td class="px-5 py-3">Optional isolated vulnerable sandbox target (<code class="font-mono">docker-compose.test-target.yml</code>)</td>
                             </tr>
                           </tbody>
                         </table>
@@ -299,10 +515,10 @@
                     </div>
                   </article>
 
-                  <!-- 2. INSTALLATION -->
+                  <!-- 4. INSTALLATION -->
                   <article id="installation" class="scroll-mt-28 space-y-6 pt-10 border-t border-gray-200 dark:border-gray-800">
                     <div>
-                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">02 · Installation</span>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">04 · Installation</span>
                       <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
                         Installing aisec on Your Infrastructure
                       </h2>
@@ -421,7 +637,7 @@ docker compose up --build -d</pre>
                         </div>
                         <div class="min-w-0 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-4">
                           <code class="font-mono font-semibold text-primary-500">AISEC_ADMIN_TOKEN</code>
-                          <p class="mt-1.5 text-gray-500 dark:text-gray-400 leading-5">Optional dashboard &amp; API access token (leave blank when running in an isolated local lab).</p>
+                          <p class="mt-1.5 text-gray-500 dark:text-gray-400 leading-5">Optional dashboard, API &amp; WebSocket access token (leave blank when running in an isolated local lab).</p>
                         </div>
                         <div class="min-w-0 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-4">
                           <code class="font-mono font-semibold text-primary-500">AISEC_ALLOW_PRIVATE_TARGETS</code>
@@ -435,15 +651,15 @@ docker compose up --build -d</pre>
                     </div>
                   </article>
 
-                  <!-- 3. HOW TO USE -->
+                  <!-- 5. HOW TO USE (STAGE-BY-STAGE BREAKDOWN) -->
                   <article id="how-to-use" class="scroll-mt-28 space-y-6 pt-10 border-t border-gray-200 dark:border-gray-800">
                     <div>
-                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">03 · How to Use</span>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">05 · How to Use (Stage-by-Stage)</span>
                       <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
                         6-Stage Automated Testing Workflow
                       </h2>
                       <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
-                        Every scan follows an explicit <code class="font-mono text-sm">ScanState</code> state machine so discovery, authentication governance, active probing, and document export remain predictable.
+                        Detailed stage-by-stage walkthrough of how <code class="font-mono text-sm">aisec</code> validates scope, maps routes, pauses for authentication keys, runs bounded deep probes, normalizes telemetry, and exports reports.
                       </p>
                     </div>
 
@@ -452,75 +668,204 @@ docker compose up --build -d</pre>
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">1</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Configure AI &amp; Defaults (<code class="font-mono text-xs">/settings</code>)</h3>
-                          <span class="font-mono text-[11px] font-semibold text-gray-500 dark:text-gray-400">Setup</span>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Start Testing (<code class="font-mono text-xs">/scans/new</code> &amp; <code class="font-mono text-xs">/settings</code>)</h3>
+                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">START_TESTING</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          Set your AI Base URL (e.g. <code class="font-mono text-xs">http://host.docker.internal:11434/v1</code>), optional API key, model, default report language (<code class="font-mono text-xs">id</code> / <code class="font-mono text-xs">en</code>), and verify <code class="font-mono text-xs">LogRedactor</code> and Live Proxy status.
+                          Validates target URL, <code class="font-mono text-xs">allowed_scopes</code>, explicit authorization confirmation (<code class="font-mono text-xs">ScopeGuard</code>), engine toggles, bounded rate/VU/depth parameters, Crucial Key storage preference, and Pre-Test Document Export settings (format <code class="font-mono text-xs">.md/.pdf/.docx</code>, language <code class="font-mono text-xs">EN/ID</code>, sections, and Cloud/Local AI endpoint). Creates or reuses a <code class="font-mono text-xs">Project</code> in PostgreSQL and dispatches Phase 1 to the worker.
                         </p>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">2</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Start New Scan (<code class="font-mono text-xs">/scans/new</code>)</h3>
-                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">START_TESTING</span>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          Define Project Name, Target URL, and <code class="font-mono text-xs">allowed_scopes</code> (hosts, base URLs, or <code class="font-mono text-xs">*.wildcard</code>). Confirm authorization, toggle engines (Web Scanner, SPA Crawler, Live Proxy, SQL Probe, Load Engine), or paste HAR/XML traffic captures.
-                        </p>
-                      </div>
-
-                      <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">3</span>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 1 Discovery &amp; Site Map</h3>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Process Testing Phase 1 (Discovery &amp; Classification)</h3>
                           <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">PROCESS_TESTING_PHASE_1</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          Browser Explorer, Rust fast crawler, Web Scanner, and the Live Proxy (<code class="font-mono text-xs">:17488</code>) map routes and stream live <code class="font-mono text-xs">[HTTP]</code>, <code class="font-mono text-xs">[PAGE]</code>, <code class="font-mono text-xs">[XHR]</code>, and <code class="font-mono text-xs">[CRAWL]</code> events over WebSocket.
+                          Discovers in-scope endpoints using the Web Scanner daemon, Deep Crawler, Browser Explorer (for SPA/JS DOM and live XHR interception), Rust Fast Crawler (<code class="font-mono text-xs">POST /run/discover</code>), imported HAR/XML traffic, and live traffic from <code class="font-mono text-xs">aisec-proxy (:17488)</code>. <code class="font-mono text-xs">LogicRouter</code> marks parameterized GET data &amp; mutation payloads as SQL Probe candidates, detects auth walls (<code class="font-mono text-xs">401/403</code>, redirects, login forms), and picks up to 3 high-value endpoints for load testing.
                         </p>
                       </div>
 
                       <div class="relative rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-5">
-                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-amber-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">4</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-amber-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">3</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Crucial Key Auth Pause / Resume</h3>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Inputing Crucial Key (Interactive Pause)</h3>
                           <span class="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-300">WAITING_CRUCIAL_KEY</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          When <code class="font-mono text-xs">LogicRouter</code> detects <code class="font-mono text-xs">401</code>/<code class="font-mono text-xs">403</code> or login walls, provide Bearer tokens, cookies, Basic Auth, or login credentials in <strong>Ephemeral</strong> (Redis TTL) or <strong>Persistent</strong> (AES-256-GCM) mode—or skip to continue unauthenticated.
+                          If authentication is needed and no persistent credential was attached, the worker pauses and pushes a WebSocket event to open the Crucial Key modal. Supply <code class="font-mono text-xs">username/password</code> (optionally with a JSON/form <code class="font-mono text-xs">login_endpoint</code> for auto token/cookie exchange), <code class="font-mono text-xs">bearer_token</code>, <code class="font-mono text-xs">cookie</code>, or <code class="font-mono text-xs">custom_headers</code>—or skip. Stored either as <strong>Ephemeral</strong> (Redis short TTL, wiped in <code class="font-mono text-xs">finally:</code>) or <strong>Persistent</strong> (<code class="font-mono text-xs">AES-256-GCM</code> in PostgreSQL).
+                        </p>
+                      </div>
+
+                      <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">4</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Process Testing Continue (Authenticated Deep &amp; Load)</h3>
+                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">PROCESS_TESTING_CONTINUE</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                          Resolves credentials (executing <code class="font-mono text-xs">exchange_login_credentials</code> if needed), registers all secret values with <code class="font-mono text-xs">LogRedactor</code> (<code class="font-mono text-xs">***REDACTED***</code>), and streams sanitized logs over WebSocket. Runs authenticated active web checks, bounded SQL probing on selected endpoints, and Load &amp; Stress testing (<code class="font-mono text-xs">aisec-runners :17490</code>) capturing throughput, bandwidth, <code class="font-mono text-xs">HTTP 429</code> counts, and latency percentiles (<code class="font-mono text-xs">avg/min/med/max/p90/p95</code>).
                         </p>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
                         <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">5</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 2 Probing &amp; Load Test</h3>
-                          <span class="font-mono text-[11px] font-semibold text-primary-600 dark:text-primary-400">PROCESS_TESTING_CONTINUE</span>
-                        </div>
-                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          Static assets are skipped while dynamic query, JSON body, and ID-segment endpoints are dispatched to SQL Probe, the Rust Fast Injector, and the Load Engine runner.
-                        </p>
-                      </div>
-
-                      <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">6</span>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                          <h3 class="text-base font-bold text-gray-800 dark:text-white">DevTools Inspection &amp; Document Export</h3>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Show Reporting (Normalization &amp; DevTools Workbench)</h3>
                           <span class="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">SHOW_REPORTING</span>
                         </div>
                         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
-                          Triage findings in <strong>Issues</strong>, replay/decode/diff HTTP requests in <strong>Network</strong> (Inspector, Repeater, Decoder, Comparer), analyze load percentiles in <strong>Performance</strong>, and export <code class="font-mono text-xs">.md</code>, <code class="font-mono text-xs">.pdf</code>, or <code class="font-mono text-xs">.docx</code> reports.
+                          <code class="font-mono text-xs">ReportNormalizer</code> deduplicates findings, sorts by severity (<code class="font-mono text-xs">CRITICAL</code> to <code class="font-mono text-xs">INFO</code>), masks sensitive data through <code class="font-mono text-xs">LogRedactor</code>, and builds <code class="font-mono text-xs">UnifiedReportSchema</code>. Inspect results in the DevTools UI: <strong>Issues</strong>, <strong>Site Map &amp; Network</strong> (plus <strong>Repeater</strong>, <strong>Decoder</strong>, <strong>Comparer</strong>), <strong>Load &amp; Performance</strong>, and <strong>Console &amp; Errors</strong>.
+                        </p>
+                      </div>
+
+                      <div class="relative rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 p-5">
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">6</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Export Reporting Into Document</h3>
+                          <span class="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">COMPLETED</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                          <code class="font-mono text-xs">ReportBuilder</code> sends the redacted <code class="font-mono text-xs">UnifiedReportSchema</code> JSON to your configured AI endpoint (Cloud OpenAI-compatible/Gemini or Local Ollama/LM Studio/vLLM) under strict anti-hallucination grounding rules—with an automatic deterministic fallback if offline—and renders downloadable <code class="font-mono text-xs">.md</code>, <code class="font-mono text-xs">.pdf</code>, and <code class="font-mono text-xs">.docx</code> reports.
                         </p>
                       </div>
                     </div>
                   </article>
 
-                  <!-- 4. FINDINGS & TECHNICAL NOTES -->
+                  <!-- 6. PRODUCT REQUIREMENTS DOCUMENT (PRD) -->
+                  <article id="prd" class="scroll-mt-28 space-y-8 pt-10 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">06 · Product Requirements Document (PRD)</span>
+                      <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Functional &amp; Non-Functional Requirements
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        Verified system capabilities (<code class="font-mono text-sm">FR-01</code>–<code class="font-mono text-sm">FR-10</code>) and architectural safety, performance, and portability guarantees (<code class="font-mono text-sm">NFR-01</code>–<code class="font-mono text-sm">NFR-06</code>).
+                      </p>
+                    </div>
+
+                    <!-- Functional Requirements Table -->
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 overflow-hidden">
+                      <div class="border-b border-gray-200 dark:border-white/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
+                          Functional Requirements (FR-01 – FR-10)
+                        </h3>
+                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">10 / 10 Implemented</span>
+                      </div>
+                      <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs min-w-[600px]">
+                          <thead class="bg-gray-50 dark:bg-white/5 uppercase text-gray-500 dark:text-gray-400">
+                            <tr>
+                              <th class="px-5 py-3 w-20">ID</th>
+                              <th class="px-5 py-3 w-52">Requirement</th>
+                              <th class="px-5 py-3">Specification</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-300 leading-5">
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-01</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Scan Config &amp; Pre-Test Setup</td>
+                              <td class="px-5 py-3">Define project name, target URL, allowed scope hosts/prefixes, explicit authorization confirmation, engine toggles, bounded load/probe limits, Crucial Key default mode, and pre-test AI/report export configuration before launching.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-02</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Scope Enforcement (ScopeGuard)</td>
+                              <td class="px-5 py-3">All crawling, SQL probing, load testing, auto-login exchange, and manual Repeater replays reject out-of-scope URLs and require explicit authorization confirmation.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-03</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Phase 1 Discovery &amp; Ingestion</td>
+                              <td class="px-5 py-3">Supports HTML + SPA/JS crawling, Browser Explorer, deep recursive crawler, live Rust HTTP/CONNECT proxy capture (<code class="font-mono">:17488</code>), and HAR/XML traffic upload or paste.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-04</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Deterministic LogicRouter</td>
+                              <td class="px-5 py-3">Automatically filters static assets, queues parameterized <code class="font-mono">GET</code> data endpoints for SQL probing, selects critical endpoints for load testing, and detects auth walls (<code class="font-mono">401/403</code>, redirects, login forms).</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-05</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Crucial Key Pause &amp; Auto-Login</td>
+                              <td class="px-5 py-3">Transitions to <code class="font-mono">WAITING_CRUCIAL_KEY</code>, notifies UI via WebSocket, accepts credentials/tokens/cookies (with optional JSON/form login exchange), supports Ephemeral vs. Persistent storage, or allows unauthenticated skip.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-06</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Phase 2 Deep &amp; Bounded Load</td>
+                              <td class="px-5 py-3">Runs authenticated web checks, bounded non-destructive SQL injection probing (<code class="font-mono">risk/level</code> clamped), and load/stress testing exporting <code class="font-mono">vus</code>, <code class="font-mono">vus_max</code>, <code class="font-mono">http_reqs</code>, <code class="font-mono">iterations</code>, bandwidth, <code class="font-mono">HTTP 429</code>, and <code class="font-mono">avg/min/med/max/p90/p95</code> timings.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-07</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Unified Reporting &amp; DevTools</td>
+                              <td class="px-5 py-3">Normalized findings, Site Map endpoints, load metrics, and redacted console logs rendered in a tabbed DevTools UI with severity/module filters, <strong>Repeater</strong>, <strong>Decoder</strong>, and <strong>Comparer</strong>.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-08</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">AI Document Export &amp; Fallback</td>
+                              <td class="px-5 py-3">Generates and downloads <code class="font-mono">.md</code>, <code class="font-mono">.pdf</code>, and <code class="font-mono">.docx</code> reports via configurable Cloud or Local AI endpoints, with deterministic grounded fallback when the AI endpoint is offline.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-09</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">Scan History &amp; Key Management</td>
+                              <td class="px-5 py-3">View scan history, delete individual scans, clear full history (cleaning DB rows, ephemeral keys, and exported files), and delete saved persistent credentials.</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-mono font-bold text-primary-500">FR-10</td>
+                              <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">White-Labeled Interface</td>
+                              <td class="px-5 py-3">User-facing UI copy and navigation present unified <code class="font-mono">aisec</code> module names without exposing underlying third-party engine branding, using custom brand icons.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Non-Functional Requirements Grid -->
+                    <div class="space-y-3">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white">Non-Functional Requirements (NFR-01 – NFR-06)</h3>
+                      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-01 · Secret Protection &amp; Zero-Leak</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            All secret fields (<code class="font-mono">password</code>, <code class="font-mono">bearer_token</code>, <code class="font-mono">cookie</code>, <code class="font-mono">custom_headers</code>) are encrypted at rest (<code class="font-mono">AES-256-GCM</code>), masked as <code class="font-mono">***REDACTED***</code> across logs/network events/AI payloads, zeroized in Rust buffers, and wiped immediately after Phase 2 in Ephemeral mode.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-02 · Non-Destructive Safety Caps</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            Load VUs/duration and SQL probe <code class="font-mono">risk/level</code> are strictly clamped server-side. Forced database dumping or destructive exploitation flags are excluded by design.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-03 · Performance &amp; Concurrency</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            High-throughput proxy forwarding, traffic parsing (HAR/XML), fast HTTP discovery, and subprocess supervision run in compiled Rust (<code class="font-mono">Axum</code>, <code class="font-mono">Hyper</code>, <code class="font-mono">Tokio</code>), while scan logs stream asynchronously with batched DB writes (<code class="font-mono">BufferedLogSink</code>).
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-04 · Port Isolation</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            Default host-exposed ports use the uncommon <code class="font-mono">174xx</code> block (<code class="font-mono">17400</code>, <code class="font-mono">17410</code>, <code class="font-mono">17430</code>, <code class="font-mono">17488</code>) to avoid conflicts and remain overridable via <code class="font-mono">.env</code>.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-05 · Self-Hosted Portability</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            Deployable via one-line pre-built image installer (<code class="font-mono">install.sh</code> / <code class="font-mono">install.ps1</code> + <code class="font-mono">docker-compose.dist.yml</code>) or local <code class="font-mono">Dockerfile</code> build (<code class="font-mono">docker-compose.yml</code>), with optional <code class="font-mono">AISEC_ADMIN_TOKEN</code> protection.
+                          </p>
+                        </div>
+                        <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-1.5">
+                          <div class="font-mono font-bold text-primary-500">NFR-06 · UI Resilience &amp; Accessibility</div>
+                          <p class="text-gray-500 dark:text-gray-400 leading-6">
+                            Every data view handles loading, empty, and error states; supports Light/Dark themes; and supports keyboard navigation (<code class="font-mono">Tab</code>, <code class="font-mono">Enter</code>, <code class="font-mono">Escape</code>) with visible focus rings.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 7. FINDINGS & TECHNICAL NOTES -->
                   <article id="findings-notes" class="scroll-mt-28 space-y-6 pt-10 border-t border-gray-200 dark:border-gray-800">
                     <div>
-                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">04 · Findings &amp; Technical Notes</span>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">07 · Findings &amp; Technical Notes</span>
                       <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
                         Findings Normalization, Guardrails &amp; Notes
                       </h2>
