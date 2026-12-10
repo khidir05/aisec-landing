@@ -201,15 +201,117 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 8. Contact Form Feedback (Static Hosting)
+  // 8. Contact Form Feedback (Static Hosting -> mailto + direct channels)
   const contactForm = document.querySelector('[data-contact-form]');
   const contactNotice = document.querySelector('[data-contact-notice]');
   if (contactForm && contactNotice) {
+    const contactMailto = contactNotice.querySelector('[data-contact-mailto]');
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const first = (document.getElementById('firstName')?.value || '').trim();
+      const last = (document.getElementById('lastName')?.value || '').trim();
+      const email = (document.getElementById('email')?.value || '').trim();
+      const msg = (document.getElementById('message')?.value || '').trim();
+      if (contactMailto) {
+        const subject = encodeURIComponent(`[aisec] Inquiry from ${[first, last].filter(Boolean).join(' ') || 'Visitor'}`);
+        const body = encodeURIComponent(`From: ${[first, last].filter(Boolean).join(' ')} (${email})\n\n${msg}`);
+        contactMailto.setAttribute('href', `mailto:growthto354@gmail.com?subject=${subject}&body=${body}`);
+      }
       contactNotice.classList.remove('hidden');
       contactForm.reset();
     });
+  }
+
+  // 9. Active Navbar Highlight for Index Hash Sections (Desktop + Mobile)
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isHomePage = path === '/' || path === '/index.html';
+  const desktopNavLinks = Array.from(document.querySelectorAll('[data-main-nav] a'));
+  const mobileNavLinks = Array.from(document.querySelectorAll('[data-mobile-nav] a'));
+
+  if (isHomePage && (desktopNavLinks.length || mobileNavLinks.length)) {
+    const desktopActiveCls = ['bg-white', 'dark:bg-white/5', 'text-gray-800', 'dark:text-white/90', 'shadow-xs'];
+    const desktopInactiveCls = ['text-gray-500', 'dark:text-gray-400'];
+    const mobileActiveCls = ['bg-gray-100', 'dark:bg-white/5', 'text-gray-800', 'dark:text-white'];
+    const mobileInactiveCls = ['text-gray-500', 'dark:text-gray-300'];
+
+    const setActiveHref = (targetHref) => {
+      desktopNavLinks.forEach((link) => {
+        const active = link.getAttribute('href') === targetHref;
+        desktopActiveCls.forEach((c) => link.classList.toggle(c, active));
+        desktopInactiveCls.forEach((c) => link.classList.toggle(c, !active));
+      });
+      mobileNavLinks.forEach((link) => {
+        const active = link.getAttribute('href') === targetHref;
+        mobileActiveCls.forEach((c) => link.classList.toggle(c, active));
+        mobileInactiveCls.forEach((c) => link.classList.toggle(c, !active));
+      });
+    };
+
+    const sectionPairs = desktopNavLinks
+      .map((link) => link.getAttribute('href'))
+      .filter((href) => href && href.startsWith('/#'))
+      .map((href) => {
+        const id = href.slice(2);
+        return { href, el: document.getElementById(id) };
+      })
+      .filter((item) => item.el);
+
+    let clickLockUntil = 0;
+
+    const syncFromScroll = () => {
+      if (Date.now() < clickLockUntil) return;
+      let activeHref = '/';
+      for (const item of sectionPairs) {
+        if (item.el.getBoundingClientRect().top <= 160) {
+          activeHref = item.href;
+        }
+      }
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (atBottom && sectionPairs.length) {
+        const last = sectionPairs[sectionPairs.length - 1];
+        if (last.el.getBoundingClientRect().top < window.innerHeight * 0.65) {
+          activeHref = last.href;
+        }
+      }
+      if (window.location.hash === '#install') {
+        activeHref = '/#benefits';
+      }
+      setActiveHref(activeHref);
+    };
+
+    [...desktopNavLinks, ...mobileNavLinks].forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        if (href === '/' || (href && href.startsWith('/#'))) {
+          clickLockUntil = Date.now() + 750;
+          setActiveHref(href);
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash;
+      if (!h) {
+        setActiveHref('/');
+      } else if (h === '#install') {
+        setActiveHref('/#benefits');
+      } else {
+        const match = sectionPairs.find((s) => s.href === `/${h}`);
+        if (match) {
+          clickLockUntil = Date.now() + 750;
+          setActiveHref(match.href);
+        }
+      }
+    });
+
+    window.addEventListener('scroll', syncFromScroll, { passive: true });
+    if (window.location.hash && window.location.hash !== '#top') {
+      const h = window.location.hash === '#install' ? '#benefits' : window.location.hash;
+      const match = sectionPairs.find((s) => s.href === `/${h}`);
+      if (match) setActiveHref(match.href);
+    } else {
+      syncFromScroll();
+    }
   }
 
   // 9. Documentation Install Method Tabs

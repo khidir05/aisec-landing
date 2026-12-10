@@ -7,7 +7,7 @@ DirectorySlash Off
   RewriteBase /
 
   # Lindungi folder & file dev jika repo di-pull langsung ke public_html
-  RewriteRule ^(\.git|node_modules|scripts)(/|$) - [F,L]
+  RewriteRule ^(\.git|node_modules|scripts|partials)(/|$) - [F,L]
 
   # Paksa HTTPS (hapus 2 baris ini jika SSL belum aktif)
   RewriteCond %{HTTPS} !=on
