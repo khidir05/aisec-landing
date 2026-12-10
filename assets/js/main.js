@@ -72,12 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
     discovery: {
       title: 'Capture live traffic and build a complete site map',
       description:
-        'Combine Playwright browser automation, a fast Rust crawler, live HTTP/CONNECT proxy interception on port 17488, and HAR/Burp traffic imports.',
+        'Combine Browser Explorer automation, a fast Rust crawler, live HTTP/CONNECT proxy interception on port 17488, and HAR/XML Traffic Import captures.',
     },
     probing: {
       title: 'Route dynamic parameters straight to SQL & web probes',
       description:
-        'LogicRouter classifies query strings, JSON bodies, and ID path segments for SQLMap, the Rust fast injector, and OWASP ZAP while skipping static assets.',
+        'LogicRouter classifies query strings, JSON bodies, and ID path segments for SQL Probe, the Rust fast injector, and Web Scanner while skipping static assets.',
     },
     vault: {
       title: 'Handle authenticated targets without leaking secrets',
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     load: {
       title: 'Benchmark concurrency and latency under strict guardrails',
       description:
-        'Execute k6 load profiles directly against discovered endpoints with server-enforced VU and duration limits, then inspect p50/p95/p99 percentiles.',
+        'Execute step-ramped load profiles directly against discovered endpoints with server-enforced VU and duration limits, then inspect p50/p95/p99 percentiles.',
     },
     export: {
       title: 'Turn verified findings into polished audit reports',
