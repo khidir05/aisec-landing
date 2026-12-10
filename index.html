@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=8795a8dd" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=fac92882" />
     <script>
       (function () {
         try {
@@ -621,124 +621,447 @@
             </div>
           </section>
 
-          <!-- How aisec Works / Scan Flow -->
+          <!-- How aisec Works / Visual Architecture & Execution Flow -->
           <section id="workflow" class="py-16 md:py-28 bg-white dark:bg-dark-primary scroll-mt-20 border-y border-gray-100 dark:border-white/5">
             <div class="wrapper">
-              <div class="max-w-2xl mx-auto mb-12 text-center">
+              <div class="max-w-3xl mx-auto mb-10 text-center">
                 <p class="font-mono text-xs font-semibold uppercase tracking-wider text-primary-500 mb-3">
-                  How aisec Works · State-Driven Pipeline
+                  How aisec Works · Architecture &amp; Execution Flow
                 </p>
                 <h2 class="mb-3 font-bold text-center text-gray-800 dark:text-white/90 text-3xl md:text-title-lg">
-                  End-to-End Automated <span class="text-primary-500">Scan Flow</span>
+                  How <span class="text-primary-500">aisec</span> Works Under the Hood
                 </h2>
                 <p class="max-w-2xl mx-auto leading-6 text-gray-500 dark:text-gray-400">
-                  Every target goes through a deterministic <code class="font-mono text-xs text-primary-500">ScanState</code> state machine—ensuring strict scope boundaries, safe authentication pause/resume, active security &amp; load execution, and evidence-backed reporting.
+                  Self-hosted Security &amp; Load Testing Orchestrator (<code class="font-mono text-xs text-primary-500">Web UI :17400 | API :17410 | Proxy :17488</code>). Switch views below to inspect the 6-stage flow, Docker architecture, Crucial Key zero-leak security, and Load + AI export pipeline.
                 </p>
               </div>
 
-              <!-- State Machine Flow Strip -->
-              <div class="max-w-[72rem] mx-auto mb-10 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-[#101828] px-5 py-3.5">
-                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs">
-                  <span class="font-semibold text-gray-700 dark:text-gray-200">
-                    1. START_TESTING
-                  </span>
-                  <span class="text-gray-400">&rarr;</span>
-                  <span class="font-semibold text-primary-600 dark:text-primary-300">
-                    2. PROCESS_TESTING_PHASE_1
-                  </span>
-                  <span class="text-gray-400">&rarr;</span>
-                  <span class="font-semibold text-amber-600 dark:text-amber-300">
-                    3. WAITING_CRUCIAL_KEY (if 401/403)
-                  </span>
-                  <span class="text-gray-400">&rarr;</span>
-                  <span class="font-semibold text-primary-600 dark:text-primary-300">
-                    4. PROCESS_TESTING_CONTINUE
-                  </span>
-                  <span class="text-gray-400">&rarr;</span>
-                  <span class="font-semibold text-emerald-600 dark:text-emerald-300">
-                    5. SHOW_REPORTING
-                  </span>
-                </div>
+              <!-- 4 Diagram View Tabs -->
+              <div class="max-w-[72rem] mx-auto mb-8 flex flex-wrap justify-center gap-1.5 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-100/80 dark:bg-white/5 p-1.5 w-fit">
+                <button type="button" data-flow-tab="main-flow" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition bg-white dark:bg-white/10 text-gray-800 dark:text-white shadow-xs">
+                  01 · Main 6-Stage Flow
+                </button>
+                <button type="button" data-flow-tab="architecture" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                  02 · Docker Architecture
+                </button>
+                <button type="button" data-flow-tab="crucial-key" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                  03 · Crucial Key &amp; Redaction
+                </button>
+                <button type="button" data-flow-tab="load-reporting" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                  04 · Load Engine &amp; AI Export
+                </button>
               </div>
 
-              <!-- 6 Workflow Cards -->
-              <div class="max-w-[72rem] mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary-500 text-xs font-mono font-bold text-white">01</span>
-                    <span class="font-mono text-[11px] text-gray-400">Scope &amp; Preflight</span>
+              <div class="max-w-[72rem] mx-auto">
+                <!-- TAB 1: Main 6-Stage Flow -->
+                <div data-flow-panel="main-flow" class="space-y-8">
+                  <!-- Connected 6-Box Flow Diagram -->
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0D121B] p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-200 dark:border-white/10">
+                      <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                        AISEC — AUTOMATED SECURITY &amp; PERFORMANCE TESTING WORKFLOW
+                      </div>
+                      <div class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                        Web UI :17400 | API :17410 | Proxy :17488
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-stretch">
+                      <div class="relative rounded-xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-gray-400">01</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Start Testing</div>
+                        <div class="mt-1 font-mono text-[10px] text-gray-400">Scope &amp; Pre-Test</div>
+                      </div>
+
+                      <div class="relative rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">02</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Process Testing</div>
+                        <div class="mt-1 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">Phase 1 Discovery</div>
+                      </div>
+
+                      <div class="relative rounded-xl border-2 border-amber-500/70 bg-amber-50/70 dark:bg-amber-950/25 p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-amber-600 dark:text-amber-400">03</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Inputing Crucial Key</div>
+                        <div class="mt-1 font-mono text-[10px] text-amber-700 dark:text-amber-300">401/403 Auth Pause</div>
+                      </div>
+
+                      <div class="relative rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">04</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Process Testing (Continue ...)</div>
+                        <div class="mt-1 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">Active Probe &amp; Load</div>
+                      </div>
+
+                      <div class="relative rounded-xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-gray-400">05</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Show Reporting</div>
+                        <div class="mt-1 font-mono text-[10px] text-gray-400">DevTools Workbench</div>
+                      </div>
+
+                      <div class="relative rounded-xl border-2 border-primary-500/70 bg-primary-50/60 dark:bg-primary-950/25 p-4 flex flex-col justify-between">
+                        <div class="font-mono text-[10px] text-primary-500">06</div>
+                        <div class="mt-2 text-sm font-bold text-gray-800 dark:text-white leading-snug">Export Reporting Into Document</div>
+                        <div class="mt-1 font-mono text-[10px] text-primary-600 dark:text-primary-300">.MD / .PDF / .DOCX</div>
+                      </div>
+                    </div>
                   </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Target &amp; ScopeGuard Lock
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    Define the target URL, <code class="font-mono text-xs">allowed_scopes</code> (hosts, paths, or <code class="font-mono text-xs">*.wildcard</code>), concurrency caps, and explicit ownership confirmation. Out-of-scope requests are blocked before execution.
-                  </p>
+
+                  <!-- 6 Detailed Stage Explanations -->
+                  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-gray-200 dark:border-white/10">
+                        1. Start Testing
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        Configure the Target URL, authorized scope allowlist, Virtual Users (VUs) &amp; duration limits, SQL Probe depth, and Pre-Test Document settings (format <code class="font-mono text-xs">.md/.pdf/.docx</code>, language EN/ID, sections, and Cloud/Local AI Endpoint).
+                      </p>
+                    </div>
+
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-gray-200 dark:border-white/10">
+                        2. Process Testing (Phase 1)
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        Runs Web Discovery &amp; SPA Crawler, imports HAR/XML files or Live Proxy (<code class="font-mono text-xs">:17488</code>) traffic. <code class="font-mono text-xs">LogicRouter</code> automatically marks parameterized GET data endpoints as SQL Probe candidates and detects auth walls (<code class="font-mono text-xs">401/403/login</code>).
+                      </p>
+                    </div>
+
+                    <div class="min-w-0 rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-amber-500/20">
+                        3. Inputing Crucial Key
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        When authentication is needed, execution pauses at <code class="font-mono text-xs">WAITING_CRUCIAL_KEY</code>. Provide Username/Password (+ Auto-Login Exchange), Cookie, or Bearer Token with 2 storage modes: Ephemeral (immediate wipe) or Persistent (<code class="font-mono text-xs">AES-256-GCM</code>). Secrets are always masked as <code class="font-mono text-xs text-primary-500">***REDACTED***</code>.
+                      </p>
+                    </div>
+
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-gray-200 dark:border-white/10">
+                        4. Process Testing (Continue ...)
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        Automatically resumes authenticated testing across classified targets: Active Web Scan, bounded SQL Probe on data endpoints, and Load &amp; Stress Testing (ramp-up/spike stages, <code class="font-mono text-xs">p90/p95</code> latency, throughput, data transfer, and HTTP <code class="font-mono text-xs">429</code> checks).
+                      </p>
+                    </div>
+
+                    <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-gray-200 dark:border-white/10">
+                        5. Show Reporting
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        Aggregates all vulnerabilities, errors, Site Map request/response traces, load metrics, and redacted console logs into a Developer Tools workbench (Issues, Site Map + Repeater/Decoder/Comparer, Load &amp; Performance, Console).
+                      </p>
+                    </div>
+
+                    <div class="min-w-0 rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 p-6 space-y-2.5">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white pb-2.5 border-b border-emerald-500/20">
+                        6. Export Reporting Into Document
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        Sends the redacted Unified Report JSON to your configured AI Endpoint (Cloud API or Local Host like Ollama/LM Studio) under strict anti-hallucination grounding rules, then renders downloadable <code class="font-mono text-xs">.MD</code>, <code class="font-mono text-xs">.PDF</code>, or <code class="font-mono text-xs">.DOCX</code> documents.
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary-500 text-xs font-mono font-bold text-white">02</span>
-                    <span class="font-mono text-[11px] text-primary-500">Phase 1 · Discovery</span>
+                <!-- TAB 2: Docker Architecture & Engine -->
+                <div data-flow-panel="architecture" class="hidden">
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0D121B] p-5 sm:p-8 space-y-6">
+                    <div class="font-mono text-xs font-bold text-gray-800 dark:text-white border-b border-gray-200 dark:border-white/10 pb-3">
+                      AISEC SELF-HOSTED ARCHITECTURE (DOCKER COMPOSE)
+                    </div>
+
+                    <!-- Top External Actors Row -->
+                    <div class="grid md:grid-cols-3 gap-4 items-stretch text-center font-mono text-xs">
+                      <div class="rounded-xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-4 space-y-1">
+                        <div class="font-bold text-gray-800 dark:text-white">Browser / User</div>
+                        <div class="text-gray-500 dark:text-gray-400">(Web UI :17400)</div>
+                        <div class="text-gray-500 dark:text-gray-400">or Proxy Client :17488</div>
+                      </div>
+                      <div class="rounded-xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-4 space-y-1">
+                        <div class="font-bold text-gray-800 dark:text-white">Target Server / App</div>
+                        <div class="text-gray-500 dark:text-gray-400">(Web, SPA, REST API)</div>
+                        <div class="text-primary-500 font-semibold">Authorized Scope Only</div>
+                      </div>
+                      <div class="rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 space-y-1">
+                        <div class="font-bold text-gray-800 dark:text-white">AI Endpoint (Pre-Test)</div>
+                        <div class="text-gray-500 dark:text-gray-400">(Cloud API / Local Host)</div>
+                        <div class="text-emerald-700 dark:text-emerald-300">Ollama / LM Studio</div>
+                      </div>
+                    </div>
+
+                    <!-- Traffic Flow Connector Strip -->
+                    <div class="grid sm:grid-cols-3 gap-3 font-mono text-[11px] text-center text-gray-500 dark:text-gray-400">
+                      <div class="rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-2 px-3">
+                        &darr; 2. REST API (:17410) + WebSocket
+                      </div>
+                      <div class="rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-2 px-3">
+                        &uarr; 4. Scan &amp; Load Traffic
+                      </div>
+                      <div class="rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-2 px-3">
+                        &uarr; 5. Redacted JSON &rarr; Document
+                      </div>
+                    </div>
+
+                    <!-- AISEC CORE ENGINE Container -->
+                    <div class="rounded-2xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-5 sm:p-6 space-y-6">
+                      <div class="font-mono text-xs font-bold text-primary-500 tracking-wider">
+                        AISEC CORE ENGINE (DOCKER NETWORK)
+                      </div>
+
+                      <div class="grid lg:grid-cols-2 gap-5">
+                        <!-- Backend Orchestrator -->
+                        <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-gray-50/70 dark:bg-white/3 p-4 space-y-3">
+                          <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                            BACKEND ORCHESTRATOR (FastAPI + Taskiq)
+                          </div>
+                          <div class="grid sm:grid-cols-2 gap-2.5 font-mono text-[11px]">
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">STATE MACHINE (6 STAGES)</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">LOGIC ROUTER (AUTO)</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">AES-256-GCM + WIPE</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">LOG REDACTOR (***)</div>
+                          </div>
+                        </div>
+
+                        <!-- Rust High-Speed Engines -->
+                        <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-gray-50/70 dark:bg-white/3 p-4 space-y-3">
+                          <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                            RUST HIGH-SPEED ENGINES &amp; SCANNERS
+                          </div>
+                          <div class="grid sm:grid-cols-2 gap-2.5 font-mono text-[11px]">
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">LIVE PROXY (:17488 HTTP/CONNECT)</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">WEB SCANNER &amp; SPA CRAWLER (:17480)</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">SQL PROBE RUNNER (:17490)</div>
+                            <div class="rounded-lg bg-gray-900 text-gray-100 px-3 py-2 text-center border border-gray-800">LOAD &amp; STRESS ENGINE (:17490)</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 3. Automated Execution Pipeline -->
+                      <div class="space-y-2.5">
+                        <div class="font-mono text-xs font-semibold text-gray-700 dark:text-gray-200">
+                          3. Automated Execution Pipeline Inside Engine:
+                        </div>
+                        <div class="space-y-2 font-mono text-xs">
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <span class="sm:w-52 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">PHASE 1 DISCOVERY</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Crawl HTML/SPA, parse HAR/XML &amp; Rust Proxy, build Site Map</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <span class="sm:w-52 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">LOGIC ROUTING</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Parameterized GET &rarr; SQL Probe | 401/403/Login &rarr; Pause Key</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <span class="sm:w-52 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">CRUCIAL KEY VAULT</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Ephemeral (Redis TTL + Wipe) or Persistent (PostgreSQL AES-256-GCM)</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <span class="sm:w-52 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">PHASE 2 DEEP TEST</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Active Scan + SQL Probe + Load Test (p90/p95, RPS, HTTP 429)</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <span class="sm:w-52 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">NORMALIZER</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Merge findings into UnifiedReportSchema (DevTools UI &amp; AI)</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Bottom Storage & Output -->
+                      <div class="grid md:grid-cols-2 gap-4 font-mono text-xs">
+                        <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/3 p-4 space-y-1.5">
+                          <div class="font-bold text-gray-800 dark:text-white">STORAGE &amp; QUEUE (INTERNAL NET)</div>
+                          <div class="text-gray-500 dark:text-gray-400">PostgreSQL (Scans &amp; Keys) | Redis (Broker &amp; Ephemeral TTL)</div>
+                        </div>
+                        <div class="rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 space-y-1.5">
+                          <div class="font-bold text-emerald-700 dark:text-emerald-300">OUTPUT &amp; DOCUMENT EXPORTER</div>
+                          <div class="text-gray-600 dark:text-gray-300">DevTools UI (Issues, Network, Perf) &rarr; .MD / .PDF / .DOCX</div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Multi-Source Mapping &amp; Proxy
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    Browser Explorer, Rust Fast Crawler, Web Scanner, Live Traffic Proxy (<code class="font-mono text-xs">:17488</code>), and HAR/XML imports build one canonical endpoint tree while streaming live WebSocket events.
-                  </p>
                 </div>
 
-                <div class="min-w-0 rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-amber-500 text-xs font-mono font-bold text-white">03</span>
-                    <span class="font-mono text-[11px] text-amber-600 dark:text-amber-300">Auth Governance</span>
+                <!-- TAB 3: Crucial Key & Log Redaction -->
+                <div data-flow-panel="crucial-key" class="hidden">
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0D121B] p-5 sm:p-8 space-y-6">
+                    <div class="font-mono text-xs font-bold text-gray-800 dark:text-white border-b border-gray-200 dark:border-white/10 pb-3">
+                      CRUCIAL KEY SECURITY, AUTO-LOGIN EXCHANGE &amp; LOG REDACTION
+                    </div>
+
+                    <!-- Top 3 Flow Boxes -->
+                    <div class="grid md:grid-cols-3 gap-4 font-mono text-xs text-center">
+                      <div class="rounded-xl border-2 border-gray-300 dark:border-white/20 bg-white dark:bg-[#11161E] p-4 flex flex-col justify-center">
+                        <div class="font-bold text-gray-800 dark:text-white">1. Phase 1 Discovery</div>
+                        <div class="mt-1 text-gray-500 dark:text-gray-400 leading-5">Detects 401 / 403 / Auth Redirect / Login Form</div>
+                      </div>
+                      <div class="rounded-xl border-2 border-amber-500/70 bg-amber-50/70 dark:bg-amber-950/25 p-4 flex flex-col justify-center">
+                        <div class="font-bold text-amber-700 dark:text-amber-300">2. State: WAITING_CRUCIAL_KEY</div>
+                        <div class="mt-1 text-gray-600 dark:text-gray-300 leading-5">Worker pauses automatically &amp; pushes WebSocket event to UI</div>
+                      </div>
+                      <div class="rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 flex flex-col justify-center">
+                        <div class="font-bold text-emerald-700 dark:text-emerald-300">3. Inputing Crucial Key Modal</div>
+                        <div class="mt-1 text-gray-600 dark:text-gray-300 leading-5">Username/Pass (+ Login URL), Session Cookie, or Bearer/API Key</div>
+                      </div>
+                    </div>
+
+                    <!-- 4. Two Storage Modes -->
+                    <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#11161E] p-5 space-y-4">
+                      <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                        4. TWO CRUCIAL KEY STORAGE MODES (USER CHOICE)
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-4">
+                        <div class="rounded-xl border border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-950/20 p-4 space-y-3">
+                          <div class="inline-block rounded-lg bg-emerald-700 text-white font-mono text-[11px] font-bold px-3 py-1.5">
+                            OPTION A: DELETE AFTER SCAN (EPHEMERAL)
+                          </div>
+                          <p class="font-mono text-xs text-gray-600 dark:text-gray-300 leading-6">
+                            1. Encrypted with AES-256-GCM in Redis only with a short TTL (never written to PostgreSQL).<br />
+                            2. Used by Worker in Phase 2 (including Auto-Login POST JSON/Form exchange for JWT/Cookie).<br />
+                            3. On Phase 2 completion, failure, or cancel, <code class="text-emerald-700 dark:text-emerald-300">finally:</code> always runs <code class="text-emerald-700 dark:text-emerald-300">ephemeral_store.wipe()</code> and clears memory.
+                          </p>
+                        </div>
+
+                        <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/3 p-4 space-y-3">
+                          <div class="inline-block rounded-lg bg-gray-900 text-white font-mono text-[11px] font-bold px-3 py-1.5 border border-gray-700">
+                            OPTION B: SAVE (PERSISTENT ENCRYPTED)
+                          </div>
+                          <p class="font-mono text-xs text-gray-600 dark:text-gray-300 leading-6">
+                            1. Encrypted with AES-256-GCM using a unique nonce per record and <code class="text-primary-500">AISEC_ENCRYPTION_KEY</code>, stored in <code class="text-primary-500">project_credentials</code>.<br />
+                            2. Enables one-click reuse on future scans of the same project.<br />
+                            3. Can be deleted anytime from AI &amp; Settings.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 5. Zero-Leak Log Redactor -->
+                    <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#11161E] p-5 space-y-3">
+                      <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                        5. ZERO-LEAK LOG REDACTOR &amp; RUST MEMORY ZEROIZE
+                      </div>
+                      <div class="space-y-2.5 font-mono text-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                          <span class="sm:w-56 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">REGISTERED SECRETS</span>
+                          <span class="text-gray-600 dark:text-gray-300">&rarr; password, bearer_token, cookie, custom_headers (login_endpoint URL is NOT masked)</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                          <span class="sm:w-56 shrink-0 rounded-lg bg-gray-900 text-rose-300 px-3 py-1.5 text-center border border-gray-800">OUTPUT &rarr; ***REDACTED***</span>
+                          <span class="text-gray-600 dark:text-gray-300">&rarr; Masks Console Logs, Network Inspector, Rust Runner (zeroize), &amp; AI Payloads</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                          <span class="sm:w-56 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center border border-gray-800">SCOPE GUARDRAIL</span>
+                          <span class="text-gray-600 dark:text-gray-300">&rarr; Auto-Login &amp; Repeater reject (403) any URL outside authorized allowed_scopes</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    LogicRouter &amp; Crucial Key Pause
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    When <code class="font-mono text-xs">401</code>/<code class="font-mono text-xs">403</code> auth walls or login forms appear, the scan pauses cleanly so you can inject Ephemeral (Redis TTL) or Persistent (AES-256-GCM) credentials—or skip.
-                  </p>
                 </div>
 
-                <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary-500 text-xs font-mono font-bold text-white">04</span>
-                    <span class="font-mono text-[11px] text-primary-500">Phase 2 · Probing</span>
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Targeted Injection &amp; Load Ramp
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    Static assets are filtered out while query params, JSON payloads, and ID segments are dispatched to SQL Probe, Rust Fast Injector, Web Scanner, and the clamped Load Engine.
-                  </p>
-                </div>
+                <!-- TAB 4: Load Engine & AI Export -->
+                <div data-flow-panel="load-reporting" class="hidden">
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0D121B] p-5 sm:p-8 space-y-6">
+                    <div class="font-mono text-xs font-bold text-gray-800 dark:text-white border-b border-gray-200 dark:border-white/10 pb-3">
+                      LOAD &amp; STRESS ENGINE, UNIFIED REPORTING &amp; AI DOCUMENT EXPORT
+                    </div>
 
-                <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/3 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary-500 text-xs font-mono font-bold text-white">05</span>
-                    <span class="font-mono text-[11px] text-gray-400">Triage &amp; Replay</span>
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Normalized Findings &amp; DevTools
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    <code class="font-mono text-xs">ReportNormalizer</code> deduplicates alerts into <code class="font-mono text-xs">F-001</code>… IDs while <code class="font-mono text-xs">LogRedactor</code> masks secrets. Verify payloads in Network Repeater, Decoder, Comparer, and Performance tabs.
-                  </p>
-                </div>
+                    <!-- Top Load & Stress Box -->
+                    <div class="rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#11161E] p-5 space-y-5">
+                      <div class="text-center font-mono text-xs font-bold text-gray-800 dark:text-white">
+                        LOAD &amp; STRESS ENGINE (RUST RUNNER :17490)
+                      </div>
 
-                <div class="min-w-0 rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex size-8 items-center justify-center rounded-full bg-emerald-600 text-xs font-mono font-bold text-white">06</span>
-                    <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">Reporting</span>
+                      <div class="grid md:grid-cols-3 gap-4 font-mono text-xs text-center">
+                        <div class="rounded-xl border border-gray-300 dark:border-white/20 bg-gray-50 dark:bg-white/3 p-4">
+                          <div class="font-bold text-gray-800 dark:text-white">1. LogicRouter</div>
+                          <div class="mt-1 text-gray-500 dark:text-gray-400 leading-5">Selects up to 3 critical endpoints (GET data / API)</div>
+                        </div>
+                        <div class="rounded-xl border border-gray-300 dark:border-white/20 bg-gray-50 dark:bg-white/3 p-4">
+                          <div class="font-bold text-gray-800 dark:text-white">2. Executor &amp; Virtual Users</div>
+                          <div class="mt-1 text-gray-500 dark:text-gray-400 leading-5">Stages: Ramp-up &rarr; Spike &rarr; Down · Bounded VUs &amp; safe duration</div>
+                        </div>
+                        <div class="rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-4">
+                          <div class="font-bold text-emerald-700 dark:text-emerald-300">3. Target Server &amp; Thresholds</div>
+                          <div class="mt-1 text-gray-600 dark:text-gray-300 leading-5">Checks p(95) &lt; 2000ms, Error Rate, and counts HTTP 429 (Rate-Limit)</div>
+                        </div>
+                      </div>
+
+                      <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/30 p-4 space-y-3">
+                        <div class="font-mono text-[11px] font-bold text-gray-700 dark:text-gray-200">
+                          DETAILED METRICS COLLECTED (SUMMARY JSON):
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 font-mono text-[11px]">
+                          <div class="rounded-lg bg-gray-900 text-white px-3 py-2 text-center">http_reqs &amp; iterations</div>
+                          <div class="rounded-lg bg-gray-900 text-white px-3 py-2 text-center">data_received &amp; data_sent</div>
+                          <div class="rounded-lg bg-gray-900 text-white px-3 py-2 text-center">vus / vus_max</div>
+                          <div class="rounded-lg bg-gray-900 text-white px-3 py-2 text-center">avg / min / med / max / p(90) / p(95)</div>
+                        </div>
+                        <div class="font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                          Timings: http_req_blocked, connecting, duration, receiving, sending, tls_handshaking, waiting, iteration_duration
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="text-center font-mono text-xs text-gray-500 dark:text-gray-400">
+                      &darr; 4. Normalizer &rarr; UnifiedReportSchema
+                    </div>
+
+                    <!-- Bottom Split: Show Reporting + Export -->
+                    <div class="grid lg:grid-cols-12 gap-5">
+                      <div class="lg:col-span-7 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#11161E] p-5 space-y-3">
+                        <div class="font-mono text-xs font-bold text-gray-800 dark:text-white">
+                          5. SHOW REPORTING (DEVTOOLS WORKBENCH)
+                        </div>
+                        <div class="space-y-2 font-mono text-xs">
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <span class="sm:w-44 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center">ISSUES</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Filter by severity (CRIT..INFO) &amp; module, evidence, fixes</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <span class="sm:w-44 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center">SITE MAP &amp; NETWORK</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Discovered URLs, get_data / auth_wall tags, headers</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <span class="sm:w-44 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center">REPEATER / DECODER</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Live replay (ScopeGuard) + Base64/URL/Hex + Comparer</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <span class="sm:w-44 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center">LOAD &amp; PERFORMANCE</span>
+                            <span class="text-gray-600 dark:text-gray-300">: RPS, bandwidth, HTTP 429 &amp; full percentile breakdown</span>
+                          </div>
+                          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <span class="sm:w-44 shrink-0 rounded-lg bg-gray-900 text-white px-3 py-1.5 text-center">CONSOLE &amp; ERRORS</span>
+                            <span class="text-gray-600 dark:text-gray-300">: Live redacted WebSocket stream &amp; tool error log</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="lg:col-span-5 rounded-xl border-2 border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/20 p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                          <div class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                            6. EXPORT INTO DOCUMENT
+                          </div>
+                          <p class="font-mono text-xs text-gray-600 dark:text-gray-300 leading-5">
+                            Sends redacted UnifiedReport JSON to your configured AI Endpoint (Cloud API or Local Host such as Ollama / LM Studio).
+                          </p>
+                          <div class="rounded-lg bg-emerald-700 text-white font-mono text-[11px] font-bold px-3 py-2 text-center">
+                            STRICT ANTI-HALLUCINATION GROUNDING
+                          </div>
+                          <p class="font-mono text-[11px] text-gray-600 dark:text-gray-300 leading-5">
+                            References only verified findings &amp; metrics. Offline AI endpoint &rarr; structured deterministic fallback.
+                          </p>
+                        </div>
+                        <div class="space-y-2">
+                          <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                            <div class="rounded-lg bg-gray-900 text-white py-2 text-center font-semibold">.MD</div>
+                            <div class="rounded-lg bg-gray-900 text-white py-2 text-center font-semibold">.PDF</div>
+                            <div class="rounded-lg bg-gray-900 text-white py-2 text-center font-semibold">.DOCX</div>
+                          </div>
+                          <div class="font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
+                            Language EN / ID &amp; sections per Pre-Test config.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Grounded AI Export (.md/.pdf/.docx)
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
-                    Connect Ollama, LM Studio, OpenAI, or Gemini—strictly bound to verified <code class="font-mono text-xs">UnifiedReportSchema</code> evidence with zero hallucinated CVEs—to export bilingual audit reports.
-                  </p>
                 </div>
               </div>
 
@@ -1691,6 +2014,6 @@
         <!-- UNIFIED_FOOTER_END -->
       </div>
     </div>
-    <script src="/assets/js/main.js?v=c9ca90a9" defer></script>
+    <script src="/assets/js/main.js?v=8ebafb5c" defer></script>
   </body>
 </html>

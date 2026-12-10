@@ -135,6 +135,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 5b. How aisec Works Diagram Tabs
+  const flowButtons = document.querySelectorAll('[data-flow-tab]');
+  const flowPanels = document.querySelectorAll('[data-flow-panel]');
+  if (flowButtons.length && flowPanels.length) {
+    flowButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-flow-tab');
+        flowButtons.forEach((b) => {
+          const isActive = b.getAttribute('data-flow-tab') === target;
+          b.classList.toggle('bg-white', isActive);
+          b.classList.toggle('dark:bg-white/10', isActive);
+          b.classList.toggle('text-gray-800', isActive);
+          b.classList.toggle('dark:text-white', isActive);
+          b.classList.toggle('shadow-xs', isActive);
+          b.classList.toggle('text-gray-500', !isActive);
+          b.classList.toggle('dark:text-gray-400', !isActive);
+        });
+        flowPanels.forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-flow-panel') !== target);
+        });
+      });
+    });
+  }
+
   // 6. FAQ Accordion
   const faqTriggers = document.querySelectorAll('[data-faq-trigger]');
   faqTriggers.forEach((trigger) => {
