@@ -165,43 +165,44 @@
             <div class="max-w-[72rem] mx-auto px-5 sm:px-7">
               <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <!-- Sticky Sidebar TOC -->
-                <aside class="hidden lg:block lg:col-span-3 min-w-0 sticky top-28 space-y-6">
+                <aside class="hidden lg:block lg:col-span-3 min-w-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto space-y-6">
                   <div class="space-y-3">
                     <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
                       On This Page
                     </div>
                     <nav data-doc-toc class="border-l border-gray-200 dark:border-gray-800 space-y-1 text-sm">
-                      <a href="#overview" class="block -ml-px border-l-2 border-primary-500 pl-4 py-1.5 font-medium text-primary-500 transition">
+                      <a href="#overview" data-toc-level="main" class="block -ml-px border-l-2 border-primary-500 pl-4 py-1.5 font-medium text-primary-500 hover:text-primary-500 transition">
                         Overview &amp; Support
                       </a>
-                      <a href="#ports" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
+                      <a href="#ports" data-toc-level="sub" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
                         Default Ports
                       </a>
-                      <a href="#installation" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                      <a href="#installation" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         Installation
                       </a>
-                      <a href="#env-vars" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
+                      <a href="#env-vars" data-toc-level="sub" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
                         Environment Variables
                       </a>
-                      <a href="#how-to-use" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                      <a href="#how-to-use" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         How to Use
                       </a>
-                      <a href="#findings-notes" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                      <a href="#findings-notes" data-toc-level="main" class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
                         Findings &amp; Notes
                       </a>
-                      <a href="#guardrails" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
+                      <a href="#guardrails" data-toc-level="sub" class="block -ml-px border-l-2 border-transparent pl-6 py-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition">
                         Guardrails &amp; Tips
                       </a>
                     </nav>
                   </div>
 
-                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-4 space-y-2.5">
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-4 space-y-2">
                     <div class="text-xs font-bold text-gray-800 dark:text-white">
                       Practice Target Included
                     </div>
                     <p class="text-xs leading-5 text-gray-500 dark:text-gray-400">
-                      Run <code class="font-mono text-primary-500">docker-compose.test-target.yml</code> to spin up OWASP Juice Shop on port <code class="font-mono">17430</code> for safe testing.
+                      Spin up OWASP Juice Shop on port <code class="font-mono text-gray-700 dark:text-gray-200">17430</code> for safe local testing:
                     </p>
+                    <code class="block font-mono text-[11px] text-primary-500 break-all bg-gray-50 dark:bg-black/30 rounded-lg px-2.5 py-1.5 border border-gray-200 dark:border-white/10">docker-compose.test-target.yml</code>
                   </div>
                 </aside>
 
@@ -224,44 +225,80 @@
                       <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-3">
                         <div class="font-mono text-xs font-semibold text-primary-500">DISCOVERY &amp; PROXY</div>
                         <h3 class="text-base font-bold text-gray-800 dark:text-white">Traffic &amp; Crawling</h3>
-                        <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400 leading-5">
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Playwright</strong> headless SPA crawler</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Rust Fast Crawler</strong> (<code class="font-mono">rust-discover</code>)</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Rust HTTP/CONNECT Proxy</strong> (:17488)</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">HAR / Burp XML</strong> import &amp; Burp REST API</li>
+                        <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Playwright</strong> headless SPA crawler</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Rust Fast Crawler</strong> (<code class="font-mono">rust-discover</code>)</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Rust HTTP/CONNECT Proxy</strong> (:17488)</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">HAR / Burp XML</strong> import &amp; Burp REST API</span>
+                          </li>
                         </ul>
                       </div>
 
                       <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-3">
                         <div class="font-mono text-xs font-semibold text-orange-500">SECURITY &amp; LOAD</div>
                         <h3 class="text-base font-bold text-gray-800 dark:text-white">Probing Engines</h3>
-                        <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400 leading-5">
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">OWASP ZAP</strong> passive/active + AJAX spider</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">SQLMap</strong> dynamic parameter SQL probe</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Rust Fast Injector</strong> (<code class="font-mono">rust-inject</code>)</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">k6 Load Engine</strong> ramped VUs &amp; p95 metrics</li>
+                        <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">OWASP ZAP</strong> passive/active + AJAX spider</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">SQLMap</strong> dynamic parameter SQL probe</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Rust Fast Injector</strong> (<code class="font-mono">rust-inject</code>)</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">k6 Load Engine</strong> ramped VUs &amp; p95 metrics</span>
+                          </li>
                         </ul>
                       </div>
 
                       <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-3">
                         <div class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">AI &amp; GOVERNANCE</div>
                         <h3 class="text-base font-bold text-gray-800 dark:text-white">Export &amp; Auth</h3>
-                        <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400 leading-5">
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Ollama / LM Studio / OpenAI / Gemini</strong></li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">.md, .pdf, .docx</strong> (Indonesian &amp; English)</li>
-                          <li>• <strong class="text-gray-700 dark:text-gray-200">Ephemeral</strong> (Redis TTL) &amp; <strong class="text-gray-700 dark:text-gray-200">Persistent</strong> (AES-GCM)</li>
-                          <li>• Linux, macOS &amp; Windows Docker v2</li>
+                        <ul class="space-y-2.5 text-xs text-gray-500 dark:text-gray-400 leading-5">
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Ollama / LM Studio / OpenAI / Gemini</strong></span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">.md, .pdf, .docx</strong> (Indonesian &amp; English)</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span><strong class="text-gray-700 dark:text-gray-200">Ephemeral</strong> (Redis TTL) &amp; <strong class="text-gray-700 dark:text-gray-200">Persistent</strong> (AES-GCM)</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span>Linux, macOS &amp; Windows Docker v2</span>
+                          </li>
                         </ul>
                       </div>
                     </div>
 
                     <!-- Default Ports Table -->
                     <div id="ports" class="scroll-mt-28 min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 overflow-hidden">
-                      <div class="border-b border-gray-200 dark:border-white/10 px-5 py-3.5 flex items-center justify-between">
+                      <div class="border-b border-gray-200 dark:border-white/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                           Collision-Free Default Ports (174xx Block)
                         </h3>
-                        <span class="font-mono text-[11px] text-gray-400">Configurable in .env</span>
+                        <span class="font-mono text-[11px] text-gray-400 shrink-0">Configurable in .env</span>
                       </div>
                       <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm min-w-[540px]">
@@ -275,27 +312,27 @@
                           </thead>
                           <tbody class="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-300">
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Frontend Web UI</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17400</td>
-                              <td class="px-5 py-3 font-mono text-xs">AISEC_WEB_PORT</td>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Frontend Web UI</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17400</td>
+                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_WEB_PORT</td>
                               <td class="px-5 py-3 text-xs">Dashboard, ScanStepper &amp; DevTools viewer</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Backend FastAPI + WS</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17410</td>
-                              <td class="px-5 py-3 font-mono text-xs">AISEC_API_PORT</td>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Backend FastAPI + WS</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17410</td>
+                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_API_PORT</td>
                               <td class="px-5 py-3 text-xs">REST API, Taskiq orchestrator &amp; WebSocket logs</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Live Traffic Proxy</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17488</td>
-                              <td class="px-5 py-3 font-mono text-xs">AISEC_PROXY_PORT</td>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Live Traffic Proxy</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17488</td>
+                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_PROXY_PORT</td>
                               <td class="px-5 py-3 text-xs">Rust HTTP/CONNECT intercepting proxy</td>
                             </tr>
                             <tr>
-                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Optional Test Target</td>
-                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17430</td>
-                              <td class="px-5 py-3 font-mono text-xs">AISEC_TEST_TARGET_PORT</td>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white whitespace-nowrap">Optional Test Target</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold whitespace-nowrap">17430</td>
+                              <td class="px-5 py-3 font-mono text-xs whitespace-nowrap">AISEC_TEST_TARGET_PORT</td>
                               <td class="px-5 py-3 text-xs">OWASP Juice Shop container</td>
                             </tr>
                           </tbody>
@@ -318,17 +355,17 @@
 
                     <!-- Tabbed Installer Box -->
                     <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 overflow-hidden">
-                      <div class="flex flex-wrap items-center gap-1 border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-3 pt-2.5">
-                        <button type="button" data-install-tab="bash" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition border-primary-500 text-primary-600 dark:text-primary-400">
+                      <div class="flex flex-wrap items-center gap-1.5 border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-2.5">
+                        <button type="button" data-install-tab="bash" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white dark:bg-white/10 text-primary-600 dark:text-primary-400 shadow-xs">
                           Linux / macOS
                         </button>
-                        <button type="button" data-install-tab="ps" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                        <button type="button" data-install-tab="ps" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
                           Windows PowerShell
                         </button>
-                        <button type="button" data-install-tab="compose" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                        <button type="button" data-install-tab="compose" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
                           Pre-Built Compose
                         </button>
-                        <button type="button" data-install-tab="source" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
+                        <button type="button" data-install-tab="source" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white">
                           Build from Source
                         </button>
                       </div>
@@ -338,13 +375,16 @@
                           <p class="text-xs text-gray-500 dark:text-gray-400">
                             Pulls pre-built images from <code class="font-mono text-primary-500">ghcr.io/khidir05/aisec-*</code> and generates <code class="font-mono">.env</code> secrets into <code class="font-mono">$HOME/aisec</code>.
                           </p>
-                          <div class="rounded-xl bg-gray-950 p-4 border border-gray-800 flex items-center justify-between gap-3">
-                            <code class="font-mono text-xs text-red-200 overflow-x-auto whitespace-nowrap">
-                              curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash
-                            </code>
-                            <button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-white/20">
-                              <span data-copy-label>Copy</span>
-                            </button>
+                          <div class="rounded-xl bg-gray-950 border border-gray-800 overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-gray-800/80 px-4 py-2">
+                              <span class="font-mono text-[11px] text-gray-400">bash</span>
+                              <button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20 transition">
+                                <span data-copy-label>Copy</span>
+                              </button>
+                            </div>
+                            <div class="px-4 py-3.5 overflow-x-auto">
+                              <code class="font-mono text-xs text-red-200 whitespace-nowrap">curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash</code>
+                            </div>
                           </div>
                         </div>
 
@@ -352,13 +392,16 @@
                           <p class="text-xs text-gray-500 dark:text-gray-400">
                             Windows PowerShell installer (<code class="font-mono">-Mode image</code> by default, or <code class="font-mono">-Mode dockerfile</code>).
                           </p>
-                          <div class="rounded-xl bg-gray-950 p-4 border border-gray-800 flex items-center justify-between gap-3">
-                            <code class="font-mono text-xs text-emerald-200 overflow-x-auto whitespace-nowrap">
-                              irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex
-                            </code>
-                            <button type="button" data-copy="irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-white/20">
-                              <span data-copy-label>Copy</span>
-                            </button>
+                          <div class="rounded-xl bg-gray-950 border border-gray-800 overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-gray-800/80 px-4 py-2">
+                              <span class="font-mono text-[11px] text-gray-400">powershell</span>
+                              <button type="button" data-copy="irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20 transition">
+                                <span data-copy-label>Copy</span>
+                              </button>
+                            </div>
+                            <div class="px-4 py-3.5 overflow-x-auto">
+                              <code class="font-mono text-xs text-emerald-200 whitespace-nowrap">irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex</code>
+                            </div>
                           </div>
                         </div>
 
@@ -366,13 +409,16 @@
                           <p class="text-xs text-gray-500 dark:text-gray-400">
                             Launch directly from <code class="font-mono">docker-compose.dist.yml</code> without cloning source code.
                           </p>
-                          <div class="rounded-xl bg-gray-950 p-4 border border-gray-800 flex items-center justify-between gap-3">
-                            <code class="font-mono text-xs text-gray-200 overflow-x-auto whitespace-nowrap">
-                              docker compose -f docker-compose.dist.yml up -d
-                            </code>
-                            <button type="button" data-copy="docker compose -f docker-compose.dist.yml up -d" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-white/20">
-                              <span data-copy-label>Copy</span>
-                            </button>
+                          <div class="rounded-xl bg-gray-950 border border-gray-800 overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-gray-800/80 px-4 py-2">
+                              <span class="font-mono text-[11px] text-gray-400">docker compose</span>
+                              <button type="button" data-copy="docker compose -f docker-compose.dist.yml up -d" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20 transition">
+                                <span data-copy-label>Copy</span>
+                              </button>
+                            </div>
+                            <div class="px-4 py-3.5 overflow-x-auto">
+                              <code class="font-mono text-xs text-gray-200 whitespace-nowrap">docker compose -f docker-compose.dist.yml up -d</code>
+                            </div>
                           </div>
                         </div>
 
@@ -380,24 +426,27 @@
                           <p class="text-xs text-gray-500 dark:text-gray-400">
                             Clone repository, generate a 32-byte base64 <code class="font-mono">AISEC_ENCRYPTION_KEY</code>, and build containers locally.
                           </p>
-                          <div class="rounded-xl bg-gray-950 p-4 border border-gray-800 space-y-2">
-                            <div class="flex justify-end">
-                              <button type="button" data-copy='git clone https://github.com/khidir05/aisec.git && cd aisec && cp .env.example .env && docker compose up --build -d' class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20">
+                          <div class="rounded-xl bg-gray-950 border border-gray-800 overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-gray-800/80 px-4 py-2">
+                              <span class="font-mono text-[11px] text-gray-400">git + docker compose</span>
+                              <button type="button" data-copy='git clone https://github.com/khidir05/aisec.git && cd aisec && cp .env.example .env && docker compose up --build -d' class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20 transition">
                                 <span data-copy-label>Copy</span>
                               </button>
                             </div>
-                            <pre class="font-mono text-xs text-gray-200 overflow-x-auto leading-6">git clone https://github.com/khidir05/aisec.git
+                            <div class="px-4 py-3.5 overflow-x-auto">
+                              <pre class="font-mono text-xs text-gray-200 leading-6">git clone https://github.com/khidir05/aisec.git
 cd aisec
 cp .env.example .env
 python -c "import os, base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 # Paste key into AISEC_ENCRYPTION_KEY in .env
 docker compose up --build -d</pre>
+                            </div>
                           </div>
                         </div>
 
                         <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400">
                           <span>Web UI ready at <code class="font-mono text-primary-500 font-semibold">http://localhost:17400</code></span>
-                          <span class="font-mono">API :17410 · Proxy :17488</span>
+                          <span class="font-mono">API :17410 · Proxy :17488 · Practice Target :17430</span>
                         </div>
                       </div>
                     </div>
@@ -407,7 +456,7 @@ docker compose up --build -d</pre>
                       <h3 class="text-base font-bold text-gray-800 dark:text-white">
                         Key Environment Variables (<code class="font-mono text-sm">.env</code>)
                       </h3>
-                      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                      <div class="grid sm:grid-cols-2 gap-4 text-xs">
                         <div class="min-w-0 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-4">
                           <code class="font-mono font-semibold text-primary-500">AISEC_ENCRYPTION_KEY</code>
                           <p class="mt-1.5 text-gray-500 dark:text-gray-400 leading-5">32-byte URL-safe base64 key used by <code class="font-mono">SecretVault</code> (AES-256-GCM) for Crucial Keys.</p>
@@ -443,7 +492,7 @@ docker compose up --build -d</pre>
                     <!-- Timeline Stepper -->
                     <div class="relative pl-6 sm:pl-8 border-l-2 border-gray-200 dark:border-gray-800 space-y-5">
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">1</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">1</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Configure AI &amp; Defaults (<code class="font-mono text-xs">/settings</code>)</h3>
                           <span class="font-mono text-[11px] rounded-full bg-gray-100 dark:bg-white/5 px-2.5 py-0.5 text-gray-500 dark:text-gray-400">Setup</span>
@@ -454,7 +503,7 @@ docker compose up --build -d</pre>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">2</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">2</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Start New Scan (<code class="font-mono text-xs">/scans/new</code>)</h3>
                           <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">START_TESTING</span>
@@ -465,7 +514,7 @@ docker compose up --build -d</pre>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">3</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">3</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 1 Discovery &amp; Site Map</h3>
                           <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">PROCESS_TESTING_PHASE_1</span>
@@ -476,7 +525,7 @@ docker compose up --build -d</pre>
                       </div>
 
                       <div class="relative rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-amber-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">4</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-amber-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">4</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Crucial Key Auth Pause / Resume</h3>
                           <span class="font-mono text-[11px] rounded-full bg-amber-500/15 px-2.5 py-0.5 text-amber-700 dark:text-amber-300">WAITING_CRUCIAL_KEY</span>
@@ -487,7 +536,7 @@ docker compose up --build -d</pre>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">5</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-primary-500 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">5</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 2 Probing &amp; k6 Load Test</h3>
                           <span class="font-mono text-[11px] rounded-full bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">PROCESS_TESTING_CONTINUE</span>
@@ -498,7 +547,7 @@ docker compose up --build -d</pre>
                       </div>
 
                       <div class="relative rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 size-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#101828]">6</span>
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-5 size-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center ring-4 ring-gray-50 dark:ring-[#171f2e]">6</span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <h3 class="text-base font-bold text-gray-800 dark:text-white">DevTools Inspection &amp; Document Export</h3>
                           <span class="font-mono text-[11px] rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">SHOW_REPORTING</span>
@@ -544,15 +593,27 @@ docker compose up --build -d</pre>
                           Common Findings Surfaced
                         </h3>
                         <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400 leading-5">
-                          <li>• Error-based &amp; boolean-based SQL injection on query/JSON/ID params</li>
-                          <li>• Missing security headers (CSP, X-Frame-Options) &amp; CORS misconfigs</li>
-                          <li>• Auth boundaries (<code class="font-mono">401</code>/<code class="font-mono">403</code>) &amp; object-level ID access checks</li>
-                          <li>• Verbose stack traces on malformed payloads &amp; k6 p95 latency spikes</li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span>Error-based &amp; boolean-based SQL injection on query/JSON/ID params</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span>Missing security headers (CSP, X-Frame-Options) &amp; CORS misconfigs</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span>Auth boundaries (<code class="font-mono">401</code>/<code class="font-mono">403</code>) &amp; object-level ID access checks</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-primary-500 shrink-0"></span>
+                            <span>Verbose stack traces on malformed payloads &amp; k6 p95 latency spikes</span>
+                          </li>
                         </ul>
                       </div>
                     </div>
 
-                    <div id="guardrails" class="scroll-mt-28 grid sm:grid-cols-2 gap-4">
+                    <div id="guardrails" class="scroll-mt-28 grid sm:grid-cols-2 gap-5">
                       <div class="min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">ScopeGuard &amp; Runner Clamping</h3>
                         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400 leading-6">

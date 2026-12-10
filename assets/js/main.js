@@ -221,10 +221,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = btn.getAttribute('data-install-tab');
         installButtons.forEach((b) => {
           const isActive = b.getAttribute('data-install-tab') === target;
-          b.classList.toggle('border-primary-500', isActive);
+          b.classList.toggle('bg-white', isActive);
+          b.classList.toggle('dark:bg-white/10', isActive);
           b.classList.toggle('text-primary-600', isActive);
           b.classList.toggle('dark:text-primary-400', isActive);
-          b.classList.toggle('border-transparent', !isActive);
+          b.classList.toggle('shadow-xs', isActive);
           b.classList.toggle('text-gray-500', !isActive);
           b.classList.toggle('dark:text-gray-400', !isActive);
         });
@@ -246,18 +247,25 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter((item) => item.el);
 
     const updateActiveToc = () => {
-      const scrollY = window.scrollY + 140;
       let current = sections[0];
       for (const item of sections) {
-        if (item.el.offsetTop <= scrollY) {
+        if (item.el.getBoundingClientRect().top <= 160) {
           current = item;
         }
       }
       sections.forEach(({ link }) => {
         const isActive = current && link === current.link;
+        const isSub = link.getAttribute('data-toc-level') === 'sub';
         link.classList.toggle('border-primary-500', isActive);
         link.classList.toggle('text-primary-500', isActive);
         link.classList.toggle('border-transparent', !isActive);
+        if (isSub) {
+          link.classList.toggle('text-gray-500', !isActive);
+          link.classList.toggle('dark:text-gray-400', !isActive);
+        } else {
+          link.classList.toggle('text-gray-600', !isActive);
+          link.classList.toggle('dark:text-gray-300', !isActive);
+        }
       });
     };
 
