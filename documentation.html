@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation | aisec</title>
+    <meta
+      name="description"
+      content="Complete documentation for aisec: supported engines & formats, Docker installation, 6-stage testing workflow, DevTools inspection, findings normalization, and safety guardrails."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/images/logo/logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col">
+    <div class="isolate flex flex-col flex-1">
+      <div class="dark:bg-[#101828] flex flex-col flex-1">
+        <!-- Header -->
+        <header class="bg-white dark:bg-dark-primary border-b dark:border-gray-800 border-gray-100 sticky top-0 z-50 py-2 lg:py-4">
+          <div class="px-4 sm:px-6 lg:px-7">
+            <div class="grid grid-cols-2 items-center lg:grid-cols-[1fr_auto_1fr]">
+              <div class="flex items-center">
+                <a href="/" class="flex items-end gap-2">
+                  <img src="/images/logo/7.png" class="block dark:hidden h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                  <img src="/images/logo/8.png" class="hidden dark:block h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                </a>
+              </div>
+
+              <nav class="hidden lg:flex lg:items-center bg-[#F9FAFB] dark:bg-white/3 rounded-full p-1 max-h-fit">
+                <a href="/" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Home</a>
+                <a href="/#features" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Features</a>
+                <a href="/#tools" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Security Tools</a>
+                <a href="/#benefits" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Architecture</a>
+                <a href="/documentation" class="text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium bg-white dark:bg-white/5 text-gray-800 dark:text-white/90 shadow-xs">Documentation</a>
+                <a href="/#faq" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">FAQ</a>
+                <a href="/contact" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Contact</a>
+              </nav>
+
+              <div class="flex items-center gap-3 justify-self-end">
+                <button
+                  type="button"
+                  data-theme-toggle
+                  aria-label="Toggle color theme"
+                  class="inline-flex items-center justify-center rounded-full size-10 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:text-primary-500 transition"
+                >
+                  <svg class="block dark:hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                  <svg class="hidden dark:block size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+                </button>
+                <a href="/#install" class="hidden lg:inline-flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 transition px-4 py-2 text-xs font-medium text-white">Self-Host</a>
+                <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu" class="order-last shrink-0 inline-flex items-center justify-center p-2 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 lg:hidden">
+                  <svg data-mobile-icon-open width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                  <svg data-mobile-icon-close class="hidden" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Navigation -->
+          <div data-mobile-menu class="hidden lg:hidden h-screen absolute top-full bg-white dark:bg-dark-primary w-full border-b border-gray-200 dark:border-gray-800">
+            <div class="flex flex-col justify-between">
+              <div class="pt-3 pb-3 space-y-1 px-4 sm:px-6">
+                <a href="/" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Home</a>
+                <a href="/#features" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Features</a>
+                <a href="/#tools" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Security Tools</a>
+                <a href="/#benefits" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Architecture</a>
+                <a href="/documentation" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-800 dark:text-white bg-gray-100 dark:bg-white/5">Documentation</a>
+                <a href="/#faq" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">FAQ</a>
+                <a href="/contact" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Contact</a>
+              </div>
+              <div class="flex flex-col pt-2 pb-4 space-y-3 px-6">
+                <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="text-sm block w-full border h-11 border-gray-200 dark:border-gray-700 px-5 py-3 rounded-full text-center font-medium text-gray-700 dark:text-gray-300 hover:text-primary-500">GitHub Repository</a>
+                <a href="/#install" class="flex items-center px-5 py-3 gradient-btn justify-center text-sm text-white rounded-full button-bg h-11">Deploy Self-Hosted</a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="isolate flex-1 flex flex-col">
+          <!-- Hero Banner -->
+          <section class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-[#171F2E] py-14 sm:py-20">
+            <div class="wrapper relative z-10">
+              <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/8 px-3.5 py-1.5 text-xs font-medium text-primary-600 dark:text-primary-300 mb-4">
+                  <span class="size-1.5 rounded-full bg-primary-500"></span>
+                  aisec Documentation
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold text-gray-800 dark:text-white/90 leading-tight mb-4">
+                  Everything You Need to Deploy &amp; Run aisec
+                </h1>
+                <p class="text-base text-gray-500 dark:text-gray-400 leading-7 max-w-2xl">
+                  Learn about supported security &amp; performance engines,
+                  installation methods, the 6-stage testing workflow, DevTools
+                  inspection, findings normalization, and built-in safety
+                  guardrails.
+                </p>
+
+                <!-- Quick Jump Pills -->
+                <div class="mt-7 flex flex-wrap gap-2.5">
+                  <a href="#overview" class="rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-500/50 transition">
+                    1. Overview &amp; Support
+                  </a>
+                  <a href="#installation" class="rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-500/50 transition">
+                    2. Installation
+                  </a>
+                  <a href="#how-to-use" class="rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-500/50 transition">
+                    3. How to Use
+                  </a>
+                  <a href="#findings-notes" class="rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-500/50 transition">
+                    4. Findings &amp; Technical Notes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Documentation Body -->
+          <section class="py-12 sm:py-16 dark:bg-dark-primary">
+            <div class="wrapper">
+              <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Sticky Sidebar TOC -->
+                <aside class="hidden lg:block lg:col-span-3 sticky top-28 space-y-6">
+                  <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
+                      On This Page
+                    </div>
+                    <nav class="space-y-2.5 text-sm">
+                      <a href="#overview" class="block font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500">
+                        Overview &amp; Support Matrix
+                      </a>
+                      <a href="#ports" class="block pl-3 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-500">
+                        Default Ports &amp; Services
+                      </a>
+                      <a href="#installation" class="block font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500 pt-1">
+                        Installation Guide
+                      </a>
+                      <a href="#env-vars" class="block pl-3 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-500">
+                        Environment Variables
+                      </a>
+                      <a href="#how-to-use" class="block font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500 pt-1">
+                        How to Use (6-Stage Flow)
+                      </a>
+                      <a href="#findings-notes" class="block font-medium text-gray-700 dark:text-gray-200 hover:text-primary-500 pt-1">
+                        Findings &amp; Technical Notes
+                      </a>
+                      <a href="#guardrails" class="block pl-3 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-500">
+                        Guardrails &amp; Troubleshooting
+                      </a>
+                    </nav>
+                  </div>
+
+                  <div class="rounded-2xl border border-primary-500/20 bg-primary-500/5 p-5 space-y-3">
+                    <div class="text-xs font-semibold text-primary-600 dark:text-primary-300">
+                      Need a Safe Target to Test?
+                    </div>
+                    <p class="text-xs leading-5 text-gray-500 dark:text-gray-400">
+                      aisec ships with <code class="font-mono text-primary-500">docker-compose.test-target.yml</code>
+                      (OWASP Juice Shop on port <code class="font-mono">17430</code>) so you can validate scans locally.
+                    </p>
+                  </div>
+                </aside>
+
+                <!-- Content Column -->
+                <div class="lg:col-span-9 space-y-16">
+                  <!-- 1. OVERVIEW & SUPPORT -->
+                  <article id="overview" class="scroll-mt-24 space-y-6">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">01 · Overview &amp; Support</span>
+                      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Platform Overview &amp; Supported Ecosystem
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        <strong class="text-gray-800 dark:text-white">aisec</strong> is a self-hosted automated application security and performance testing workbench (<code class="font-mono text-sm text-primary-500">Web + Docker</code>). It orchestrates browser discovery, live HTTP/CONNECT proxy interception, SQL injection probing, high-concurrency load testing, and AI-assisted document export inside your own Docker network.
+                      </p>
+                    </div>
+
+                    <!-- Support Matrix Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-3">
+                        <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                          Supported Discovery &amp; Security Engines
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                          <li><strong class="text-gray-700 dark:text-gray-200">Playwright Browser Crawler:</strong> Headless exploration for SPAs, forms, XHR/fetch &amp; DOM routes.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Rust Fast Crawler &amp; Injector:</strong> High-speed discovery (<code class="font-mono text-xs">rust-discover</code>) &amp; injection (<code class="font-mono text-xs">rust-inject</code>).</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Rust HTTP/CONNECT Proxy:</strong> Live traffic capture on port <code class="font-mono text-xs">17488</code> (up to 500 buffered events).</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">OWASP ZAP:</strong> Passive &amp; active web vulnerability rules + AJAX spider.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">SQLMap &amp; k6:</strong> Automated SQL injection probing and high-concurrency load testing.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Traffic Imports:</strong> HAR JSON, Burp XML exports, and optional Burp Suite Pro REST API.</li>
+                        </ul>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-3">
+                        <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                          AI Providers, Auth &amp; Document Exports
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                          <li><strong class="text-gray-700 dark:text-gray-200">AI Endpoints (OpenAI-compatible):</strong> Local <strong>Ollama</strong> (<code class="font-mono text-xs">llama3.1</code>), <strong>LM Studio</strong>, <strong>OpenAI</strong>, or <strong>Gemini OpenAI endpoint</strong>.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Deterministic Fallback:</strong> Generates complete structured reports even if no AI endpoint is reachable.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Export Formats &amp; Languages:</strong> Markdown (<code class="font-mono text-xs">.md</code>), PDF (<code class="font-mono text-xs">.pdf</code>), Word (<code class="font-mono text-xs">.docx</code>) in <strong>Bahasa Indonesia</strong> or <strong>English</strong>.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Crucial Key Auth Modes:</strong> Bearer token, Cookie, Basic Auth, Custom Headers, or automated Login Exchange.</li>
+                          <li><strong class="text-gray-700 dark:text-gray-200">Host Platforms:</strong> Linux, macOS, and Windows (Docker Desktop / Docker Engine + Compose v2).</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Default Ports Table -->
+                    <div id="ports" class="scroll-mt-24 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 overflow-hidden">
+                      <div class="border-b border-gray-200 dark:border-white/10 px-5 py-3.5 flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
+                          Collision-Free Default Ports (174xx Block)
+                        </h3>
+                        <span class="font-mono text-[11px] text-gray-400">Configurable in .env</span>
+                      </div>
+                      <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                          <thead class="bg-gray-50 dark:bg-white/5 text-xs uppercase text-gray-500 dark:text-gray-400">
+                            <tr>
+                              <th class="px-5 py-3">Service</th>
+                              <th class="px-5 py-3">Default Port</th>
+                              <th class="px-5 py-3">Env Variable</th>
+                              <th class="px-5 py-3">Purpose</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-300">
+                            <tr>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Frontend Web UI</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17400</td>
+                              <td class="px-5 py-3 font-mono text-xs">AISEC_WEB_PORT</td>
+                              <td class="px-5 py-3 text-xs">Next.js dashboard, scan stepper &amp; DevTools viewer</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Backend FastAPI + WS</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17410</td>
+                              <td class="px-5 py-3 font-mono text-xs">AISEC_API_PORT</td>
+                              <td class="px-5 py-3 text-xs">REST API, Taskiq orchestrator &amp; real-time WebSocket logs</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Live Traffic Proxy</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17488</td>
+                              <td class="px-5 py-3 font-mono text-xs">AISEC_PROXY_PORT</td>
+                              <td class="px-5 py-3 text-xs">Rust HTTP/CONNECT intercepting proxy for live site map capture</td>
+                            </tr>
+                            <tr>
+                              <td class="px-5 py-3 font-medium text-gray-800 dark:text-white">Optional Test Target</td>
+                              <td class="px-5 py-3 font-mono text-primary-500 font-semibold">17430</td>
+                              <td class="px-5 py-3 font-mono text-xs">AISEC_TEST_TARGET_PORT</td>
+                              <td class="px-5 py-3 text-xs">OWASP Juice Shop container via <code class="font-mono">docker-compose.test-target.yml</code></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 2. INSTALLATION -->
+                  <article id="installation" class="scroll-mt-24 space-y-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">02 · Installation</span>
+                      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Installing aisec on Your Infrastructure
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        Prerequisites: <strong class="text-gray-800 dark:text-white">Docker</strong> and <strong class="text-gray-800 dark:text-white">Docker Compose v2</strong> (<code class="font-mono text-sm">docker compose</code>). Choose pre-built GHCR images (recommended, zero source build on server) or build directly from <code class="font-mono text-sm">Dockerfile</code>.
+                      </p>
+                    </div>
+
+                    <!-- Option 1 -->
+                    <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 space-y-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                          Option 1: One-Line Installer (Pre-Built GHCR Images)
+                        </h3>
+                        <span class="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          Recommended
+                        </span>
+                      </div>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Automatically generates fresh random secrets in <code class="font-mono text-xs">.env</code> (<code class="font-mono text-xs">AISEC_ENCRYPTION_KEY</code>, <code class="font-mono text-xs">AISEC_RUNNER_TOKEN</code>, <code class="font-mono text-xs">POSTGRES_PASSWORD</code>, <code class="font-mono text-xs">ZAP_API_KEY</code>), downloads <code class="font-mono text-xs">docker-compose.dist.yml</code>, and starts all containers.
+                      </p>
+
+                      <div class="space-y-3">
+                        <div class="rounded-xl bg-gray-950 p-4 border border-gray-800">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-[11px] text-gray-400">Linux / macOS (Bash)</span>
+                            <button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20">
+                              <span data-copy-label>Copy</span>
+                            </button>
+                          </div>
+                          <code class="block font-mono text-xs text-red-200 break-all">
+                            curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash
+                          </code>
+                        </div>
+
+                        <div class="rounded-xl bg-gray-950 p-4 border border-gray-800">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-[11px] text-gray-400">Windows (PowerShell)</span>
+                            <button type="button" data-copy="irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20">
+                              <span data-copy-label>Copy</span>
+                            </button>
+                          </div>
+                          <code class="block font-mono text-xs text-emerald-200 break-all">
+                            irm https://raw.githubusercontent.com/khidir05/aisec/main/install.ps1 | iex
+                          </code>
+                        </div>
+
+                        <div class="rounded-xl bg-gray-950 p-4 border border-gray-800">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-[11px] text-gray-400">Manual Pre-Built Compose</span>
+                            <button type="button" data-copy="docker compose -f docker-compose.dist.yml up -d" class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20">
+                              <span data-copy-label>Copy</span>
+                            </button>
+                          </div>
+                          <code class="block font-mono text-xs text-gray-200 break-all">
+                            docker compose -f docker-compose.dist.yml up -d
+                          </code>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Option 2 -->
+                    <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 space-y-4">
+                      <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                        Option 2: Build Directly from Source (Dockerfile)
+                      </h3>
+                      <div class="rounded-xl bg-gray-950 p-4 border border-gray-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono text-[11px] text-gray-400">Clone &amp; Build</span>
+                          <button type="button" data-copy='git clone https://github.com/khidir05/aisec.git && cd aisec && cp .env.example .env && docker compose up --build -d' class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/20">
+                            <span data-copy-label>Copy</span>
+                          </button>
+                        </div>
+                        <pre class="font-mono text-xs text-gray-200 overflow-x-auto leading-6">git clone https://github.com/khidir05/aisec.git
+cd aisec
+cp .env.example .env
+python -c "import os, base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+# Paste output into AISEC_ENCRYPTION_KEY in .env
+docker compose up --build -d</pre>
+                      </div>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">
+                        Once containers pass healthchecks, open <code class="font-mono text-primary-500">http://localhost:17400</code> in your browser.
+                      </p>
+                    </div>
+
+                    <!-- Env Vars -->
+                    <div id="env-vars" class="scroll-mt-24 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 space-y-4">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                        Key Environment Variables (<code class="font-mono text-sm">.env</code>)
+                      </h3>
+                      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/25 p-3.5">
+                          <code class="font-mono font-semibold text-primary-500">AISEC_ENCRYPTION_KEY</code>
+                          <p class="mt-1 text-gray-500 dark:text-gray-400">32-byte URL-safe base64 key used by <code class="font-mono">SecretVault</code> (AES-256-GCM) for Crucial Keys.</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/25 p-3.5">
+                          <code class="font-mono font-semibold text-primary-500">AISEC_ADMIN_TOKEN</code>
+                          <p class="mt-1 text-gray-500 dark:text-gray-400">Optional dashboard/API access token (disabled when left empty for local labs).</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/25 p-3.5">
+                          <code class="font-mono font-semibold text-primary-500">AISEC_ALLOW_PRIVATE_TARGETS</code>
+                          <p class="mt-1 text-gray-500 dark:text-gray-400">Controls whether <code class="font-mono">ScopeGuard</code> permits localhost / private RFC1918 targets.</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-black/25 p-3.5">
+                          <code class="font-mono font-semibold text-primary-500">AI_DEFAULT_BASE_URL / AI_DEFAULT_MODEL</code>
+                          <p class="mt-1 text-gray-500 dark:text-gray-400">Default OpenAI-compatible AI endpoint (defaults to local Ollama <code class="font-mono">llama3.1</code>).</p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 3. HOW TO USE -->
+                  <article id="how-to-use" class="scroll-mt-24 space-y-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">03 · How to Use</span>
+                      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Step-by-Step Testing Workflow (6 Stages)
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        Every scan in aisec follows a deterministic 6-stage state machine (<code class="font-mono text-sm">ScanState</code>), keeping discovery, authentication, probing, and reporting cleanly separated.
+                      </p>
+                    </div>
+
+                    <div class="space-y-4">
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-primary-500 text-white font-mono text-xs font-bold flex items-center justify-center">01</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Configure AI Endpoint &amp; Defaults (<code class="font-mono text-xs">/settings</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            Set your AI Base URL (for example <code class="font-mono text-xs">http://host.docker.internal:11434/v1</code> for local Ollama), API key if required, model name, default report language (<code class="font-mono text-xs">id</code> or <code class="font-mono text-xs">en</code>), default export format, and verify <code class="font-mono text-xs">LogRedactor</code> and Live Proxy online status.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-primary-500 text-white font-mono text-xs font-bold flex items-center justify-center">02</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Define Target, Scope &amp; Engines (<code class="font-mono text-xs">/scans/new</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            Enter Project Name, Target URL, and optional <code class="font-mono text-xs">allowed_scopes</code> (hosts, base URLs, or <code class="font-mono text-xs">*.domain</code> wildcards). Confirm explicit authorization, toggle engines (ZAP, Ajax Spider, Live Proxy Capture, SQLMap, k6), tune VU/duration/risk caps, or paste HAR/Burp XML captures.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-primary-500 text-white font-mono text-xs font-bold flex items-center justify-center">03</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 1 Discovery (<code class="font-mono text-xs">PROCESS_TESTING_PHASE_1</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            Playwright, the Rust fast crawler, OWASP ZAP, and the Live Proxy (<code class="font-mono text-xs">127.0.0.1:17488</code>) discover routes, API parameters, and headers while streaming real-time tagged logs (<code class="font-mono text-xs">[HTTP]</code>, <code class="font-mono text-xs">[PAGE]</code>, <code class="font-mono text-xs">[XHR]</code>, <code class="font-mono text-xs">[CRAWL]</code>) to the Console tab.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-amber-500 text-white font-mono text-xs font-bold flex items-center justify-center">04</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Crucial Key Pause / Resume (<code class="font-mono text-xs">WAITING_CRUCIAL_KEY</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            If <code class="font-mono text-xs">LogicRouter</code> detects HTTP <code class="font-mono text-xs">401</code>/<code class="font-mono text-xs">403</code>, auth redirects, or password inputs, the scan pauses and opens the Crucial Key modal. Supply a Bearer token, Cookie, Basic Auth, Custom Header, or login credentials in <strong>Ephemeral</strong> (Redis TTL, wiped post-scan) or <strong>Persistent</strong> (AES-256-GCM) mode—or click Skip to continue unauthenticated.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-primary-500 text-white font-mono text-xs font-bold flex items-center justify-center">05</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Phase 2 Probing &amp; Load (<code class="font-mono text-xs">PROCESS_TESTING_CONTINUE</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            <code class="font-mono text-xs">LogicRouter</code> skips static assets (<code class="font-mono text-xs">.css</code>, <code class="font-mono text-xs">.js</code>, images, fonts) and routes dynamic query, JSON body, and ID-path endpoints to SQLMap and the Rust Fast Injector, followed by k6 load execution.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 flex gap-4">
+                        <span class="shrink-0 size-8 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold flex items-center justify-center">06</span>
+                        <div>
+                          <h3 class="text-base font-bold text-gray-800 dark:text-white">Inspect Like DevTools &amp; Export (<code class="font-mono text-xs">SHOW_REPORTING</code>)</h3>
+                          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                            Review deduplicated findings in <strong>Issues</strong>, inspect/replay/decode/diff HTTP requests in <strong>Network</strong> (Inspector, Repeater, Decoder, Comparer), inspect k6 throughput &amp; latency percentiles in <strong>Performance</strong>, and export the final document as <code class="font-mono text-xs">.md</code>, <code class="font-mono text-xs">.pdf</code>, or <code class="font-mono text-xs">.docx</code>.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- 4. FINDINGS & TECHNICAL NOTES -->
+                  <article id="findings-notes" class="scroll-mt-24 space-y-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <div>
+                      <span class="font-mono text-xs font-semibold text-primary-500 uppercase tracking-wider">04 · Findings &amp; Technical Notes</span>
+                      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white/90">
+                        Findings Normalization, Guardrails &amp; Other Notes
+                      </h2>
+                      <p class="mt-3 text-base text-gray-500 dark:text-gray-400 leading-7">
+                        Details on how <code class="font-mono text-sm">ReportNormalizer</code> aggregates findings across tools, what categories are detected, and the built-in security controls protecting your target and secrets.
+                      </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-2.5">
+                        <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                          Unified Findings &amp; Severity Ranking
+                        </h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-6">
+                          <code class="font-mono text-xs">ReportNormalizer</code> deduplicates raw outputs across ZAP, SQLMap, Rust Injector, and Burp by <code class="font-mono text-xs">(source_tool, title, endpoint, parameter)</code>, assigns sequential IDs (<code class="font-mono text-xs">F-001</code>, <code class="font-mono text-xs">F-002</code>...), and sorts by severity:
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
+                          <span class="rounded border border-red-300 bg-red-100 px-2 py-0.5 font-semibold text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">CRITICAL</span>
+                          <span class="rounded border border-orange-300 bg-orange-100 px-2 py-0.5 font-semibold text-orange-800 dark:border-orange-800 dark:bg-orange-950/60 dark:text-orange-200">HIGH</span>
+                          <span class="rounded border border-amber-300 bg-amber-100 px-2 py-0.5 font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">MEDIUM</span>
+                          <span class="rounded border border-blue-300 bg-blue-100 px-2 py-0.5 font-semibold text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-200">LOW</span>
+                          <span class="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">INFO</span>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-5 space-y-2.5">
+                        <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                          Common Finding Categories Surfaced
+                        </h3>
+                        <ul class="space-y-1.5 text-sm text-gray-500 dark:text-gray-400">
+                          <li>• SQL injection (error-based &amp; boolean-based) on query/JSON/ID parameters</li>
+                          <li>• Missing security headers (CSP, X-Frame-Options, HSTS) &amp; CORS issues</li>
+                          <li>• Authentication walls (<code class="font-mono text-xs">401</code>/<code class="font-mono text-xs">403</code>) &amp; access-control anomalies</li>
+                          <li>• Verbose stack traces &amp; server error disclosures on malformed inputs</li>
+                          <li>• High-concurrency latency spikes (<code class="font-mono text-xs">p95</code>/<code class="font-mono text-xs">p99</code>) &amp; failed HTTP ratios under load</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Guardrails & Notes -->
+                    <div id="guardrails" class="scroll-mt-24 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/3 p-6 space-y-4">
+                      <h3 class="text-base font-bold text-gray-800 dark:text-white">
+                        Safety Guardrails, Anti-Hallucination &amp; Troubleshooting Notes
+                      </h3>
+                      <div class="space-y-3 text-sm text-gray-500 dark:text-gray-400 leading-6">
+                        <p>
+                          <strong class="text-gray-800 dark:text-white">1. Strict Scope &amp; Intensity Clamping:</strong>
+                          <code class="font-mono text-xs">ScopeGuard</code> blocks out-of-scope URLs across crawlers, proxy recording, and injectors, while clamping k6 virtual users (<code class="font-mono text-xs">AISEC_MAX_K6_VUS</code>, default <code class="font-mono text-xs">2000</code>), duration (<code class="font-mono text-xs">600s</code>), ramp steps (<code class="font-mono text-xs">50</code>), and SQLMap risk/level.
+                        </p>
+                        <p>
+                          <strong class="text-gray-800 dark:text-white">2. End-to-End Secret Redaction:</strong>
+                          <code class="font-mono text-xs">LogRedactor</code> masks authorization headers, cookies, and passwords as <code class="font-mono text-xs text-primary-500">***REDACTED***</code> before persisting logs, proxy events, findings, or sending context to the AI report builder.
+                        </p>
+                        <p>
+                          <strong class="text-gray-800 dark:text-white">3. Anti-Hallucination AI Grounding:</strong>
+                          <code class="font-mono text-xs">ReportBuilder</code> enforces strict grounding rules so the LLM cites only verified findings, endpoints, status codes, and metrics present in <code class="font-mono text-xs">UnifiedReportSchema</code>—never inventing CVEs or numbers.
+                        </p>
+                        <p>
+                          <strong class="text-gray-800 dark:text-white">4. Scanning Local Host Apps or Local Ollama:</strong>
+                          All backend, worker, runner, proxy, and ZAP containers include <code class="font-mono text-xs">host.docker.internal:host-gateway</code>. When testing an app or Ollama running on your host machine from inside Docker, target <code class="font-mono text-xs">http://host.docker.internal:&lt;port&gt;</code>.
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative overflow-hidden bg-gray-900">
+          <span class="absolute top-0 -translate-x-1/2 left-1/2 pointer-events-none">
+            <svg width="1260" height="457" viewBox="0 0 1260 457" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#filter0_f_doc_footer)"><circle cx="630" cy="-173.299" r="230" fill="#EF4444" /></g>
+              <defs>
+                <filter id="filter0_f_doc_footer" x="0" y="-803.299" width="1260" height="1260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur" />
+                </filter>
+              </defs>
+            </svg>
+          </span>
+          <div class="relative z-10 py-16 xl:py-24">
+            <div class="container px-5 mx-auto sm:px-7">
+              <div class="grid gap-y-10 gap-x-8 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                  <a href="/" class="inline-block mb-6">
+                    <img src="/images/logo/8.png" alt="aisec logo" class="h-9 w-auto" width="120" height="36" />
+                  </a>
+                  <p class="block text-sm leading-6 text-gray-400 mb-8 max-w-sm">
+                    Self-hosted automated application security and performance
+                    testing platform with live proxy capture, SQL injection
+                    probing, k6 load testing, and AI-assisted document export.
+                  </p>
+                  <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:border-primary-500/60 hover:text-white">
+                    <span>github.com/khidir05/aisec</span>
+                  </a>
+                </div>
+                <div class="lg:col-span-5">
+                  <div class="grid sm:grid-cols-3 gap-7">
+                    <div>
+                      <span class="block mb-5 text-sm font-medium text-white/90">Platform</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/" class="text-sm text-gray-400 hover:text-white">Overview</a>
+                        <a href="/#features" class="text-sm text-gray-400 hover:text-white">Core Features</a>
+                        <a href="/#tools" class="text-sm text-gray-400 hover:text-white">Security Tools</a>
+                        <a href="/#benefits" class="text-sm text-gray-400 hover:text-white">Architecture</a>
+                        <a href="/#faq" class="text-sm text-gray-400 hover:text-white">FAQ</a>
+                      </nav>
+                    </div>
+                    <div>
+                      <span class="block mb-5 text-sm font-medium text-white/90">Docs</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/documentation#overview" class="text-sm text-gray-400 hover:text-white">Support Matrix</a>
+                        <a href="/documentation#installation" class="text-sm text-gray-400 hover:text-white">Installation</a>
+                        <a href="/documentation#how-to-use" class="text-sm text-gray-400 hover:text-white">How to Use</a>
+                        <a href="/documentation#findings-notes" class="text-sm text-gray-400 hover:text-white">Findings &amp; Notes</a>
+                      </nav>
+                    </div>
+                    <div>
+                      <span class="block mb-5 text-sm font-medium text-white/90">Resources</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/#install" class="text-sm text-gray-400 hover:text-white">Quick Install</a>
+                        <a href="/documentation" class="text-sm text-gray-400 hover:text-white">Documentation</a>
+                        <a href="/contact" class="text-sm text-gray-400 hover:text-white">Contact</a>
+                        <a href="/privacy" class="text-sm text-gray-400 hover:text-white">Security &amp; Privacy</a>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+                <div class="lg:col-span-3">
+                  <span class="block mb-4 text-sm font-medium text-white/90">Quick Self-Host</span>
+                  <p class="block mb-4 text-sm text-gray-400">
+                    Start the full Docker stack with pre-built images on collision-free ports.
+                  </p>
+                  <div class="rounded-2xl border border-gray-800 bg-black/40 p-3.5">
+                    <code class="block font-mono text-xs text-gray-300 break-all leading-5">
+                      curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash
+                    </code>
+                    <div class="mt-3 flex items-center justify-between">
+                      <span class="text-[11px] font-mono text-gray-500">UI :17400 · Proxy :17488</span>
+                      <button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash" class="flex gap-1 items-center hover:text-white text-gray-300 bg-white/5 h-8 rounded-full px-3 py-1.5 border border-white/10 font-medium text-xs">
+                        <span data-copy-label>Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-gray-800">
+            <div class="container relative z-10 px-5 mx-auto sm:px-7">
+              <div class="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+                <p class="text-sm text-gray-500">
+                  &copy; <span data-year>2026</span> aisec — Automated Inspection &amp; Security.
+                </p>
+                <p class="text-xs text-gray-500">Self-hosted Web + Docker Workbench</p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

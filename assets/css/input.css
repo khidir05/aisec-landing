@@ -3,6 +3,7 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @source "../../index.html";
+@source "../../documentation.html";
 @source "../../contact.html";
 @source "../../privacy.html";
 @source "../../404.html";
