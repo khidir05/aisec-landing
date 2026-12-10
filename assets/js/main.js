@@ -211,4 +211,57 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reset();
     });
   }
+
+  // 9. Documentation Install Method Tabs
+  const installButtons = document.querySelectorAll('[data-install-tab]');
+  const installPanels = document.querySelectorAll('[data-install-panel]');
+  if (installButtons.length && installPanels.length) {
+    installButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-install-tab');
+        installButtons.forEach((b) => {
+          const isActive = b.getAttribute('data-install-tab') === target;
+          b.classList.toggle('border-primary-500', isActive);
+          b.classList.toggle('text-primary-600', isActive);
+          b.classList.toggle('dark:text-primary-400', isActive);
+          b.classList.toggle('border-transparent', !isActive);
+          b.classList.toggle('text-gray-500', !isActive);
+          b.classList.toggle('dark:text-gray-400', !isActive);
+        });
+        installPanels.forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-install-panel') !== target);
+        });
+      });
+    });
+  }
+
+  // 10. Documentation Sidebar Active Scroll-Spy
+  const docLinks = Array.from(document.querySelectorAll('[data-doc-toc] a[href^="#"]'));
+  if (docLinks.length) {
+    const sections = docLinks
+      .map((link) => {
+        const id = link.getAttribute('href').slice(1);
+        return { link, el: document.getElementById(id) };
+      })
+      .filter((item) => item.el);
+
+    const updateActiveToc = () => {
+      const scrollY = window.scrollY + 140;
+      let current = sections[0];
+      for (const item of sections) {
+        if (item.el.offsetTop <= scrollY) {
+          current = item;
+        }
+      }
+      sections.forEach(({ link }) => {
+        const isActive = current && link === current.link;
+        link.classList.toggle('border-primary-500', isActive);
+        link.classList.toggle('text-primary-500', isActive);
+        link.classList.toggle('border-transparent', !isActive);
+      });
+    };
+
+    window.addEventListener('scroll', updateActiveToc, { passive: true });
+    updateActiveToc();
+  }
 });
