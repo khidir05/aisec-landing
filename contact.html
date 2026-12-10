@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | aisec</title>
+    <meta
+      name="description"
+      content="Get in touch with the aisec maintainers regarding self-hosting, Docker runners, or automated security testing workflows."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/images/logo/logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col">
+    <div class="isolate flex flex-col flex-1">
+      <div class="dark:bg-[#101828] flex flex-col flex-1">
+        <!-- Header -->
+        <header class="bg-white dark:bg-dark-primary border-b dark:border-gray-800 border-gray-100 sticky top-0 z-50 py-2 lg:py-4">
+          <div class="px-4 sm:px-6 lg:px-7">
+            <div class="grid grid-cols-2 items-center lg:grid-cols-[1fr_auto_1fr]">
+              <div class="flex items-center">
+                <a href="/" class="flex items-end gap-2">
+                  <img src="/images/logo/7.png" class="block dark:hidden h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                  <img src="/images/logo/8.png" class="hidden dark:block h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                </a>
+              </div>
+              <nav class="hidden lg:flex lg:items-center bg-[#F9FAFB] dark:bg-white/3 rounded-full p-1 max-h-fit">
+                <a href="/" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Home</a>
+                <a href="/#features" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Features</a>
+                <a href="/#tools" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Security Tools</a>
+                <a href="/#benefits" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Architecture</a>
+                <a href="/#faq" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">FAQ</a>
+                <a href="/contact" class="text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium bg-white dark:bg-white/5 text-gray-800 dark:text-white/90 shadow-xs">Contact</a>
+              </nav>
+              <div class="flex items-center gap-3 justify-self-end">
+                <button
+                  type="button"
+                  data-theme-toggle
+                  aria-label="Toggle color theme"
+                  class="inline-flex items-center justify-center rounded-full size-10 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:text-primary-500 transition"
+                >
+                  <svg class="block dark:hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                  <svg class="hidden dark:block size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+                </button>
+                <a href="/#install" class="hidden lg:inline-flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 transition px-4 py-2 text-xs font-medium text-white">Self-Host</a>
+                <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu" class="order-last shrink-0 inline-flex items-center justify-center p-2 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 lg:hidden">
+                  <svg data-mobile-icon-open width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                  <svg data-mobile-icon-close class="hidden" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div data-mobile-menu class="hidden lg:hidden h-screen absolute top-full bg-white dark:bg-dark-primary w-full border-b border-gray-200 dark:border-gray-800">
+            <div class="pt-3 pb-3 space-y-1 px-4 sm:px-6">
+              <a href="/" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Home</a>
+              <a href="/#features" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Features</a>
+              <a href="/#tools" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Security Tools</a>
+              <a href="/#benefits" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Architecture</a>
+              <a href="/#faq" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">FAQ</a>
+              <a href="/contact" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-800 dark:text-white">Contact</a>
+            </div>
+          </div>
+        </header>
+
+        <main class="isolate flex-1 flex flex-col">
+          <section class="py-20 sm:py-28 relative overflow-hidden">
+            <div class="wrapper">
+              <div class="relative max-w-[800px] mx-auto">
+                <div class="contact-wrapper border p-8 sm:p-14 relative z-30 bg-white border-gray-100 dark:bg-dark-primary dark:border-gray-800">
+                  <div class="text-center mb-10">
+                    <h1 class="text-gray-800 font-bold dark:text-white text-3xl mb-2">
+                      Need Help Self-Hosting? Get in touch
+                    </h1>
+                    <p class="text-gray-500 dark:text-gray-400">
+                      Questions about deployment, runners, or custom workflows?
+                      Send a message or open an issue on
+                      <a
+                        href="https://github.com/khidir05/aisec/issues"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-primary-500 font-medium hover:underline"
+                      >
+                        GitHub Issues
+                      </a>.
+                    </p>
+                  </div>
+
+                  <div
+                    data-contact-notice
+                    class="hidden mb-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
+                  >
+                    Thanks for reaching out! For fastest response on technical
+                    issues or feature requests, please also open a ticket at
+                    <a
+                      href="https://github.com/khidir05/aisec/issues"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline font-semibold"
+                    >
+                      github.com/khidir05/aisec/issues
+                    </a>.
+                  </div>
+
+                  <form data-contact-form>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <div>
+                        <label for="firstName" class="mb-2 block text-gray-700 dark:text-gray-300 font-medium text-sm">
+                          First Name
+                        </label>
+                        <input
+                          id="firstName"
+                          type="text"
+                          required
+                          placeholder="Enter your first name"
+                          class="shadow-theme-xs focus:border-primary-300 h-12 w-full rounded-full border border-gray-300 bg-transparent px-5 py-3 text-sm text-gray-800 focus:outline-none dark:border-gray-700 dark:bg-white/3 dark:text-white/90"
+                        />
+                      </div>
+                      <div>
+                        <label for="lastName" class="mb-2 block text-gray-700 dark:text-gray-300 font-medium text-sm">
+                          Last Name
+                        </label>
+                        <input
+                          id="lastName"
+                          type="text"
+                          placeholder="Enter your last name"
+                          class="shadow-theme-xs focus:border-primary-300 h-12 w-full rounded-full border border-gray-300 bg-transparent px-5 py-3 text-sm text-gray-800 focus:outline-none dark:border-gray-700 dark:bg-white/3 dark:text-white/90"
+                        />
+                      </div>
+                      <div class="col-span-full">
+                        <label for="email" class="mb-2 block text-gray-700 dark:text-gray-300 font-medium text-sm">
+                          Email address
+                        </label>
+                        <input
+                          id="email"
+                          type="email"
+                          required
+                          placeholder="you@company.com"
+                          class="shadow-theme-xs focus:border-primary-300 h-12 w-full rounded-full border border-gray-300 bg-transparent px-5 py-3 text-sm text-gray-800 focus:outline-none dark:border-gray-700 dark:bg-white/3 dark:text-white/90"
+                        />
+                      </div>
+                      <div class="col-span-full">
+                        <label for="message" class="mb-2 block text-gray-700 dark:text-gray-300 font-medium text-sm">
+                          Message
+                        </label>
+                        <textarea
+                          id="message"
+                          rows="6"
+                          required
+                          placeholder="Tell us about your target stack or deployment question"
+                          class="shadow-theme-xs focus:border-primary-300 w-full rounded-3xl border border-gray-300 bg-transparent px-5 py-4 text-sm text-gray-800 focus:outline-none dark:border-gray-700 dark:bg-white/3 dark:text-white/90"
+                        ></textarea>
+                      </div>
+                      <div class="col-span-full">
+                        <button
+                          type="submit"
+                          class="bg-primary-500 hover:bg-primary-600 transition h-12 py-3 px-6 w-full font-medium text-white text-sm rounded-full"
+                        >
+                          Send Message
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <span class="absolute -bottom-32 left-1/2 -translate-x-1/2 z-0 pointer-events-none">
+              <svg width="930" height="760" viewBox="0 0 930 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.3" filter="url(#filter0_f_contact)"><circle cx="380.335" cy="380.335" r="179.665" fill="#EF4444" /></g>
+                <g opacity="0.7" filter="url(#filter1_f_contact)"><circle cx="549.665" cy="380.335" r="179.665" fill="#FB7185" /></g>
+                <defs>
+                  <filter id="filter0_f_contact" x="0.669922" y="0.6698" width="759.33" height="759.33" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur" /></filter>
+                  <filter id="filter1_f_contact" x="170" y="0.6698" width="759.33" height="759.33" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur" /></filter>
+                </defs>
+              </svg>
+            </span>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 border-t border-gray-800 py-6 text-center text-sm text-gray-500">
+          &copy; <span data-year>2026</span> aisec — Automated Inspection &amp; Security.
+        </footer>
+      </div>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

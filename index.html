@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aisec — Automated Inspection &amp; Security Testing Platform</title>
+    <meta
+      name="description"
+      content="Self-hosted automated application security and performance testing platform with live HTTP/CONNECT proxy capture, SQL injection probing, high-concurrency k6 load testing, and AI-assisted document export."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/images/logo/logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col">
+    <div class="isolate flex flex-col flex-1">
+      <div class="dark:bg-[#101828] flex flex-col flex-1">
+        <!-- Header -->
+        <header class="bg-white dark:bg-dark-primary border-b dark:border-gray-800 border-gray-100 sticky top-0 z-50 py-2 lg:py-4">
+          <div class="px-4 sm:px-6 lg:px-7">
+            <div class="grid grid-cols-2 items-center lg:grid-cols-[1fr_auto_1fr]">
+              <div class="flex items-center">
+                <a href="/" class="flex items-end gap-2">
+                  <img
+                    src="/images/logo/7.png"
+                    class="block dark:hidden h-9 w-auto"
+                    alt="aisec Logo"
+                    width="120"
+                    height="36"
+                  />
+                  <img
+                    src="/images/logo/8.png"
+                    class="hidden dark:block h-9 w-auto"
+                    alt="aisec Logo"
+                    width="120"
+                    height="36"
+                  />
+                </a>
+              </div>
+
+              <nav class="hidden lg:flex lg:items-center bg-[#F9FAFB] dark:bg-white/3 rounded-full p-1 max-h-fit">
+                <a
+                  href="/"
+                  class="text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium bg-white dark:bg-white/5 text-gray-800 dark:text-white/90 shadow-xs"
+                >
+                  Home
+                </a>
+                <a
+                  href="/#features"
+                  class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium"
+                >
+                  Features
+                </a>
+                <a
+                  href="/#tools"
+                  class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium"
+                >
+                  Security Tools
+                </a>
+                <a
+                  href="/#benefits"
+                  class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium"
+                >
+                  Architecture
+                </a>
+                <a
+                  href="/#faq"
+                  class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium"
+                >
+                  FAQ
+                </a>
+                <a
+                  href="/contact"
+                  class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium"
+                >
+                  Contact
+                </a>
+              </nav>
+
+              <div class="flex items-center gap-3 justify-self-end">
+                <button
+                  type="button"
+                  data-theme-toggle
+                  aria-label="Toggle color theme"
+                  class="inline-flex items-center justify-center rounded-full size-10 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:text-primary-500 transition"
+                >
+                  <!-- Moon (shown in light mode) -->
+                  <svg class="block dark:hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                  <!-- Sun (shown in dark mode) -->
+                  <svg class="hidden dark:block size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                </button>
+
+                <a
+                  href="/#install"
+                  class="hidden lg:inline-flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 transition px-4 py-2 text-xs font-medium text-white"
+                >
+                  Self-Host
+                </a>
+
+                <button
+                  type="button"
+                  data-mobile-toggle
+                  aria-expanded="false"
+                  aria-label="Toggle menu"
+                  class="order-last shrink-0 inline-flex items-center justify-center p-2 rounded-md text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none lg:hidden"
+                >
+                  <svg data-mobile-icon-open width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                  <svg data-mobile-icon-close class="hidden" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Navigation -->
+          <div data-mobile-menu class="hidden lg:hidden h-screen absolute top-full bg-white dark:bg-dark-primary w-full border-b border-gray-200 dark:border-gray-800">
+            <div class="flex flex-col justify-between">
+              <div class="pt-3 pb-3 space-y-1 px-4 sm:px-6">
+                <a href="/" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700">Home</a>
+                <a href="/#features" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Features</a>
+                <a href="/#tools" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Security Tools</a>
+                <a href="/#benefits" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Architecture</a>
+                <a href="/#faq" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">FAQ</a>
+                <a href="/contact" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Contact</a>
+              </div>
+              <div class="flex flex-col pt-2 pb-4 space-y-3 px-6">
+                <a
+                  href="https://github.com/khidir05/aisec"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm block w-full border h-11 border-gray-200 dark:border-gray-700 px-5 py-3 rounded-full text-center font-medium text-gray-700 dark:text-gray-300 hover:text-primary-500"
+                >
+                  GitHub Repository
+                </a>
+                <a
+                  href="/#install"
+                  class="flex items-center px-5 py-3 gradient-btn justify-center text-sm text-white rounded-full button-bg h-11"
+                >
+                  Deploy Self-Hosted
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="isolate flex-1 flex flex-col">
+          <!-- Hero Section -->
+          <section class="pt-16 relative overflow-hidden dark:bg-[#171F2E]">
+            <div class="max-w-[120rem] mx-auto relative">
+              <div class="wrapper">
+                <div class="max-w-[800px] mx-auto">
+                  <div class="text-center pb-14">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/8 px-3.5 py-1.5 text-xs font-medium text-primary-600 dark:text-primary-300 mb-5">
+                      <span class="size-1.5 rounded-full bg-primary-500"></span>
+                      Self-Hosted Web + Docker Security Workbench
+                    </div>
+
+                    <h1 class="text-gray-700 mx-auto font-bold mb-4 text-4xl sm:text-[50px] dark:text-white/90 sm:leading-[64px] max-w-[740px]">
+                      Automated Inspection &amp; Security That Keeps Pace with Code.
+                    </h1>
+                    <p class="max-w-[580px] text-center mx-auto dark:text-gray-400 text-gray-500 text-base leading-7">
+                      Run logic-driven security and load workflows on your own
+                      infrastructure. Inspect errors like DevTools, keep crucial
+                      keys strictly governed, and export AI-assisted
+                      documentation tailored to your setup.
+                    </p>
+
+                    <div class="mt-9 flex sm:flex-row flex-col gap-3 relative z-30 items-center justify-center">
+                      <a
+                        href="/#install"
+                        class="bg-primary-500 transition h-12 inline-flex items-center justify-center hover:bg-primary-600 px-7 py-3 rounded-full text-white text-sm font-medium"
+                      >
+                        Get App
+                      </a>
+                      <a
+                        href="/#tools"
+                        class="border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-white/5 hover:border-primary-500/50 transition h-12 inline-flex items-center justify-center px-7 py-3 rounded-full text-gray-700 dark:text-white/90 text-sm font-medium"
+                      >
+                        Explore Security Tools
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hero Workbench Preview -->
+                <div class="max-w-[1000px] mx-auto relative">
+                  <div class="p-3 sm:p-[18px] relative z-30 rounded-[32px] border border-white/30 dark:border-white/10 bg-white/20 backdrop-blur-sm">
+                    <div class="w-full rounded-2xl border border-gray-200 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0B0F17] text-left shadow-xl overflow-hidden">
+                      <!-- Top Window Bar -->
+                      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] px-4 py-3">
+                        <div class="flex items-center gap-3">
+                          <div class="flex items-center gap-1.5">
+                            <span class="size-2.5 rounded-full bg-red-500/80"></span>
+                            <span class="size-2.5 rounded-full bg-amber-400/80"></span>
+                            <span class="size-2.5 rounded-full bg-emerald-500/80"></span>
+                          </div>
+                          <div class="h-4 w-px bg-gray-200 dark:bg-white/10"></div>
+                          <div class="flex items-center gap-2 text-xs">
+                            <span class="font-semibold text-gray-800 dark:text-white/90">
+                              aisec workbench
+                            </span>
+                            <span class="rounded bg-gray-100 dark:bg-white/5 px-2 py-0.5 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                              https://target.internal:17430
+                            </span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono">
+                          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
+                            <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                            ScopeGuard Active
+                          </span>
+                          <span class="hidden sm:inline-flex rounded-full border border-primary-500/30 bg-primary-500/10 px-2.5 py-0.5 text-primary-600 dark:text-primary-300">
+                            SHOW_REPORTING
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- 6-Stage Stepper + KPIs + DevTools Inspector -->
+                      <div class="p-4 sm:p-5 space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-emerald-300/80 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-300">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>01</span><span>DONE</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">Start Testing</div>
+                          </div>
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-emerald-300/80 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-300">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>02</span><span>DONE</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">Phase 1 Discovery</div>
+                          </div>
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-emerald-300/80 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-300">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>03</span><span>DONE</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">Crucial Key Auth</div>
+                          </div>
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-emerald-300/80 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-300">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>04</span><span>DONE</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">Phase 2 Probing</div>
+                          </div>
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-primary-500 bg-primary-50 text-primary-800 dark:border-primary-500/70 dark:bg-primary-500/15 dark:text-primary-200">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>05</span><span>ACTIVE</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">Show Reporting</div>
+                          </div>
+                          <div class="rounded-lg border px-2.5 py-2 text-xs border-gray-200 bg-white text-gray-500 dark:border-white/10 dark:bg-white/3 dark:text-gray-400">
+                            <div class="flex items-center justify-between font-mono text-[10px] opacity-80">
+                              <span>06</span><span>READY</span>
+                            </div>
+                            <div class="mt-1 font-semibold truncate text-[11px]">AI Doc Export</div>
+                          </div>
+                        </div>
+
+                        <!-- KPI Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] p-3">
+                            <div class="text-[11px] text-gray-500 dark:text-gray-400">Verified Findings</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                              <span class="text-xl font-bold text-gray-900 dark:text-white">12</span>
+                              <span class="font-mono text-[11px] text-orange-600 dark:text-orange-400">2 High · 4 Med</span>
+                            </div>
+                          </div>
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] p-3">
+                            <div class="text-[11px] text-gray-500 dark:text-gray-400">Discovered Endpoints</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                              <span class="text-xl font-bold text-gray-900 dark:text-white">42</span>
+                              <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">11 Dynamic</span>
+                            </div>
+                          </div>
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] p-3">
+                            <div class="text-[11px] text-gray-500 dark:text-gray-400">k6 p95 Latency</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                              <span class="text-xl font-bold text-gray-900 dark:text-white">84ms</span>
+                              <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">0.0% Err</span>
+                            </div>
+                          </div>
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] p-3">
+                            <div class="text-[11px] text-gray-500 dark:text-gray-400">Crucial Key Mode</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                              <span class="text-sm font-bold text-gray-900 dark:text-white">Ephemeral TTL</span>
+                              <span class="font-mono text-[11px] text-primary-500">AES-GCM</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- DevTools Inspector Tabs -->
+                        <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#11161E] overflow-hidden">
+                          <div class="flex flex-wrap items-center justify-between border-b border-gray-200 dark:border-white/10 px-3 pt-2">
+                            <div class="flex items-center gap-1">
+                              <button type="button" data-wb-tab="issues" class="px-3 py-2 text-xs font-medium border-b-2 transition-colors border-primary-500 text-primary-600 dark:text-primary-400">Issues (12)</button>
+                              <button type="button" data-wb-tab="network" class="px-3 py-2 text-xs font-medium border-b-2 transition-colors border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white">Network (42)</button>
+                              <button type="button" data-wb-tab="performance" class="px-3 py-2 text-xs font-medium border-b-2 transition-colors border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white">Performance</button>
+                              <button type="button" data-wb-tab="console" class="px-3 py-2 text-xs font-medium border-b-2 transition-colors border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white">Console</button>
+                            </div>
+                            <span class="hidden sm:inline-block pb-1.5 font-mono text-[11px] text-gray-400">
+                              Inspector · Repeater · Decoder · Comparer
+                            </span>
+                          </div>
+
+                          <div class="p-3.5 min-h-[208px]">
+                            <!-- Issues -->
+                            <div data-wb-panel="issues" class="space-y-2.5">
+                              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3.5 py-2.5">
+                                <div class="space-y-1">
+                                  <div class="flex items-center gap-2">
+                                    <span class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800">HIGH</span>
+                                    <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">SQL Probe · CWE-89</span>
+                                  </div>
+                                  <div class="text-xs font-semibold text-gray-800 dark:text-white/90">
+                                    Boolean-based SQL injection on query parameter `q`
+                                  </div>
+                                </div>
+                                <code class="shrink-0 rounded bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 px-2.5 py-1 font-mono text-[11px] text-gray-600 dark:text-gray-300">
+                                  GET /rest/products/search?q=apple
+                                </code>
+                              </div>
+
+                              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3.5 py-2.5">
+                                <div class="space-y-1">
+                                  <div class="flex items-center gap-2">
+                                    <span class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800">MEDIUM</span>
+                                    <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">Web Scanner · CWE-693</span>
+                                  </div>
+                                  <div class="text-xs font-semibold text-gray-800 dark:text-white/90">
+                                    Missing Content-Security-Policy and X-Frame-Options headers
+                                  </div>
+                                </div>
+                                <code class="shrink-0 rounded bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 px-2.5 py-1 font-mono text-[11px] text-gray-600 dark:text-gray-300">
+                                  GET /api/Users
+                                </code>
+                              </div>
+
+                              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3.5 py-2.5">
+                                <div class="space-y-1">
+                                  <div class="flex items-center gap-2">
+                                    <span class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800">LOW</span>
+                                    <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">Rust Fast Injector · CWE-209</span>
+                                  </div>
+                                  <div class="text-xs font-semibold text-gray-800 dark:text-white/90">
+                                    Verbose stack trace exposed on malformed JSON payload
+                                  </div>
+                                </div>
+                                <code class="shrink-0 rounded bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 px-2.5 py-1 font-mono text-[11px] text-gray-600 dark:text-gray-300">
+                                  POST /api/Feedbacks
+                                </code>
+                              </div>
+                            </div>
+
+                            <!-- Network -->
+                            <div data-wb-panel="network" class="hidden space-y-2">
+                              <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3 py-2 text-xs font-mono">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                  <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 dark:text-gray-200">GET</span>
+                                  <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">200</span>
+                                  <span class="truncate text-gray-700 dark:text-gray-200">/rest/products/search?q=apple</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <span>Live Proxy</span><span>18ms</span>
+                                </div>
+                              </div>
+                              <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3 py-2 text-xs font-mono">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                  <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 dark:text-gray-200">POST</span>
+                                  <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">401</span>
+                                  <span class="truncate text-gray-700 dark:text-gray-200">/rest/user/login</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <span>Browser Explorer</span><span>42ms</span>
+                                </div>
+                              </div>
+                              <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3 py-2 text-xs font-mono">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                  <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 dark:text-gray-200">POST</span>
+                                  <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">200</span>
+                                  <span class="truncate text-gray-700 dark:text-gray-200">/rest/user/login (Crucial Key)</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <span>Auth Exchange</span><span>51ms</span>
+                                </div>
+                              </div>
+                              <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 px-3 py-2 text-xs font-mono">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                  <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 dark:text-gray-200">GET</span>
+                                  <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">200</span>
+                                  <span class="truncate text-gray-700 dark:text-gray-200">/api/BasketItems/14</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <span>Fast Crawler</span><span>14ms</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Performance -->
+                            <div data-wb-panel="performance" class="hidden grid sm:grid-cols-3 gap-3">
+                              <div class="rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 p-3.5">
+                                <div class="text-[11px] text-gray-500 dark:text-gray-400">Peak Throughput</div>
+                                <div class="mt-1 text-2xl font-bold text-gray-900 dark:text-white">1,480 req/s</div>
+                                <div class="mt-2 h-1.5 w-full rounded-full bg-gray-200 dark:bg-white/10">
+                                  <div class="h-1.5 w-4/5 rounded-full bg-primary-500"></div>
+                                </div>
+                              </div>
+                              <div class="rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 p-3.5">
+                                <div class="text-[11px] text-gray-500 dark:text-gray-400">Latency p50 / p95 / p99</div>
+                                <div class="mt-1 font-mono text-sm font-bold text-gray-900 dark:text-white">21ms / 84ms / 142ms</div>
+                                <div class="mt-2 text-[11px] text-emerald-600 dark:text-emerald-400">Within SLA under 250 VUs</div>
+                              </div>
+                              <div class="rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/70 dark:bg-white/3 p-3.5">
+                                <div class="text-[11px] text-gray-500 dark:text-gray-400">Clamp Guardrails</div>
+                                <div class="mt-1 font-mono text-xs text-gray-700 dark:text-gray-300 space-y-1">
+                                  <div>MAX_K6_VUS = 2000</div>
+                                  <div>MAX_DURATION = 600s</div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Console -->
+                            <div data-wb-panel="console" class="hidden rounded-lg bg-gray-950 p-3.5 font-mono text-[11px] leading-6 text-gray-300 space-y-0.5">
+                              <div class="truncate">[12:58:02] INFO  orchestrator   Phase 1 discovery finished (42 in-scope endpoints)</div>
+                              <div class="truncate">[12:58:03] WARN  logic_router   HTTP 401 detected on /api/BasketItems -&gt; pausing for Crucial Key</div>
+                              <div class="truncate">[12:58:14] INFO  secret_vault   Ephemeral bearer token stored in Redis TTL (redacted in logs)</div>
+                              <div class="truncate">[12:58:19] INFO  rust_inject    Probing 11 dynamic GET/POST candidates under ScopeGuard</div>
+                              <div class="truncate">[12:58:26] INFO  k6_runner      Completed 250 VUs / 30s load profile (p95: 84ms, err: 0.0%)</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="absolute hidden lg:block z-10 -top-20 -translate-y-20 left-1/2 -translate-x-1/2 pointer-events-none">
+                    <svg width="1300" height="1001" viewBox="0 0 1300 1001" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g opacity="0.7" filter="url(#filter0_f_hero)">
+                        <circle cx="800" cy="500.03" r="300" fill="#EF4444" />
+                      </g>
+                      <g opacity="0.3" filter="url(#filter1_f_hero)">
+                        <circle cx="500" cy="500.03" r="300" fill="#FB7185" />
+                      </g>
+                      <defs>
+                        <filter id="filter0_f_hero" x="300" y="0.029541" width="1000" height="1000" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                          <feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur" />
+                        </filter>
+                        <filter id="filter1_f_hero" x="0" y="0.029541" width="1000" height="1000" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                          <feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Module Pills -->
+              <div class="max-[1100px]:hidden pointer-events-none">
+                <div class="absolute top-14 left-16 floating-1 flex items-center gap-2 rounded-full border border-primary-500/20 bg-white/90 dark:bg-dark-primary/90 px-4 py-2.5 shadow-theme-sm backdrop-blur">
+                  <span class="size-2.5 rounded-full bg-primary-500"></span>
+                  <span class="text-xs font-semibold text-gray-700 dark:text-white/90">Live Proxy :17488</span>
+                </div>
+                <div class="absolute left-[130px] top-[298px] floating-2 max-[1240px]:left-[70px] flex items-center gap-2 rounded-full border border-orange-500/25 bg-white/90 dark:bg-dark-primary/90 px-4 py-2.5 shadow-theme-sm backdrop-blur">
+                  <span class="size-2.5 rounded-full bg-orange-500"></span>
+                  <span class="text-xs font-semibold text-gray-700 dark:text-white/90">SQL &amp; Rust Probe</span>
+                </div>
+                <div class="absolute right-16 top-[108px] floating-3 flex items-center gap-2 rounded-full border border-emerald-500/25 bg-white/90 dark:bg-dark-primary/90 px-4 py-2.5 shadow-theme-sm backdrop-blur">
+                  <span class="size-2.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-semibold text-gray-700 dark:text-white/90">k6 Load Engine</span>
+                </div>
+                <div class="absolute top-[316px] right-[180px] floating-4 max-[1240px]:right-[70px] max-[1350px]:right-[130px] flex items-center gap-2 rounded-full border border-amber-500/25 bg-white/90 dark:bg-dark-primary/90 px-4 py-2.5 shadow-theme-sm backdrop-blur">
+                  <span class="size-2.5 rounded-full bg-amber-500"></span>
+                  <span class="text-xs font-semibold text-gray-700 dark:text-white/90">AI Doc Export (.pdf)</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-glow-bg pointer-events-none w-full h-167.5 absolute z-10 bottom-0 opacity-20"></div>
+            <div class="max-w-[1016px] relative z-30 mx-auto pt-10 pb-10"></div>
+          </section>
+
+          <!-- Core Features -->
+          <section id="features" class="py-24 md:py-30 bg-gray-50 dark:bg-white/1 px-5">
+            <div class="max-w-[72rem] mx-auto">
+              <div class="mb-12 text-center">
+                <h2 class="mb-3 font-bold text-gray-800 text-3xl dark:text-white/90 md:text-title-lg max-w-xl mx-auto">
+                  Core Capabilities of aisec
+                </h2>
+                <p class="max-w-2xl mx-auto leading-6 text-gray-500 dark:text-gray-400">
+                  Everything you need to discover endpoints, govern authentication
+                  keys, probe injection surfaces, benchmark concurrency, and
+                  export audit-ready documentation.
+                </p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="6" height="6" rx="1.5" />
+                      <rect x="15" y="4" width="6" height="6" rx="1.5" />
+                      <rect x="9" y="14" width="6" height="6" rx="1.5" />
+                      <path d="M9 7h6M6 10v4a3 3 0 0 0 3 3M18 10v4a3 3 0 0 1-3 3" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    Logic-Driven 6-Stage Pipeline
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Deterministic state machine &amp; LogicRouter automatically route
+                    discovered endpoints from Phase 1 crawling through Crucial Key
+                    auth, Phase 2 probing, and normalization.
+                  </p>
+                </div>
+
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    Rust HTTP/CONNECT Live Proxy
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Built-in intercepting proxy on port 17488 captures live site
+                    maps and in-scope browser traffic with constant-time token
+                    verification and automatic secret redaction.
+                  </p>
+                </div>
+
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" />
+                      <path d="M9.5 12l1.8 1.8 3.7-3.8" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    Multi-Engine Security Probing
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Combines headless Playwright exploration, OWASP ZAP scanning,
+                    Rust fast crawler/injector, and SQLMap probing in isolated
+                    runner containers.
+                  </p>
+                </div>
+
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="11" width="16" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      <circle cx="12" cy="16" r="1.3" fill="white" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    Crucial Key Secret Governance
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Pauses on HTTP 401/403 walls or login redirects to accept
+                    Ephemeral Redis TTL credentials (wiped post-scan) or
+                    AES-256-GCM encrypted Persistent keys.
+                  </p>
+                </div>
+
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    High-Concurrency k6 Load Engine
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Runs ramped multi-step k6 load tests clamped by VUs and
+                    duration guardrails, streaming p50/p95 latency and error
+                    rates directly into your report.
+                  </p>
+                </div>
+
+                <div class="bg-white p-9 border border-gray-200 dark:bg-white/5 dark:border-white/10 rounded-[20px] shadow-[0px_30px_50px_-32px_rgba(107,110,148,0.04)]">
+                  <div class="core-feature-icon mb-9">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
+                      <path d="M14 3v5h5M9 13h6M9 17h4" />
+                    </svg>
+                  </div>
+                  <h3 class="mb-4 text-gray-800 dark:text-white/90 font-bold text-xl md:text-2xl">
+                    AI-Assisted Document Export
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Generates structured security and performance reports
+                    grounded in verified findings, ready to download in Markdown
+                    (.md), PDF (.pdf), or Word (.docx).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Security Tools Tabs -->
+          <section id="tools" class="py-14 md:py-28 dark:bg-dark-primary">
+            <div class="wrapper">
+              <div class="max-w-2xl mx-auto mb-12 text-center">
+                <h2 class="mb-3 font-bold text-center text-gray-800 dark:text-white/90 text-3xl md:text-title-lg">
+                  All the <span class="text-primary-500">Security Tools</span>
+                  you need, at your Fingertips.
+                </h2>
+                <p class="max-w-2xl mx-auto leading-6 text-gray-500 dark:text-gray-400">
+                  Every stage from live proxy capture to SQL injection probing,
+                  k6 load testing, and AI-assisted report export works together
+                  inside one self-hosted workbench.
+                </p>
+              </div>
+
+              <div class="max-w-[1008px] mx-auto">
+                <div class="overflow-x-auto custom-scrollbar mx-auto max-w-fit relative">
+                  <div class="flex gap-2 min-w-max rounded-full bg-gray-100 dark:bg-white/5 p-1">
+                    <button type="button" data-tool-tab="discovery" class="flex items-center h-12 gap-2 px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-full bg-white dark:bg-white/10 text-gray-800 dark:text-white/90 shadow-xs">
+                      <svg data-tool-icon class="w-5 h-5 shrink-0 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18" />
+                      </svg>
+                      <span class="truncate">Discovery &amp; Proxy</span>
+                    </button>
+                    <button type="button" data-tool-tab="probing" class="flex items-center h-12 gap-2 px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-full text-gray-500 dark:text-gray-400 bg-transparent hover:text-gray-700 dark:hover:text-gray-200">
+                      <svg data-tool-icon class="w-5 h-5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" />
+                        <path d="M9.5 12l1.8 1.8 3.7-3.8" />
+                      </svg>
+                      <span class="truncate">Security Probing</span>
+                    </button>
+                    <button type="button" data-tool-tab="vault" class="flex items-center h-12 gap-2 px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-full text-gray-500 dark:text-gray-400 bg-transparent hover:text-gray-700 dark:hover:text-gray-200">
+                      <svg data-tool-icon class="w-5 h-5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      </svg>
+                      <span class="truncate">Crucial Key Vault</span>
+                    </button>
+                    <button type="button" data-tool-tab="load" class="flex items-center h-12 gap-2 px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-full text-gray-500 dark:text-gray-400 bg-transparent hover:text-gray-700 dark:hover:text-gray-200">
+                      <svg data-tool-icon class="w-5 h-5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" />
+                      </svg>
+                      <span class="truncate">k6 Load Engine</span>
+                    </button>
+                    <button type="button" data-tool-tab="export" class="flex items-center h-12 gap-2 px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-full text-gray-500 dark:text-gray-400 bg-transparent hover:text-gray-700 dark:hover:text-gray-200">
+                      <svg data-tool-icon class="w-5 h-5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
+                        <path d="M14 3v5h5M9 13h6M9 17h4" />
+                      </svg>
+                      <span class="truncate">AI Doc Export</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab Preview Panel -->
+                <div class="p-4 sm:p-6 tab-img-bg overflow-hidden rounded-4xl mt-8">
+                  <div class="p-2 sm:p-3 tab-img-overlay">
+                    <div class="w-full rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0D121B] p-5 sm:p-8 text-left shadow-lg">
+                      <!-- 1. Discovery -->
+                      <div data-tool-panel="discovery" class="grid lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                          <div class="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 font-mono text-xs font-medium text-primary-600 dark:text-primary-300">
+                            Phase 1 · Discovery &amp; Proxy
+                          </div>
+                          <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                            Live Traffic Capture &amp; Multi-Source Site Map
+                          </h3>
+                          <p class="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                            Route your browser through <code class="font-mono text-primary-500">127.0.0.1:17488</code>,
+                            let Playwright click through SPA routes, run the Rust
+                            fast crawler, or import Burp XML / HAR captures into
+                            one canonical endpoint tree.
+                          </p>
+                          <div class="grid grid-cols-2 gap-2.5 pt-2">
+                            <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-white/3 p-3">
+                              <div class="font-mono text-[11px] text-gray-400">PROXY PORT</div>
+                              <div class="mt-0.5 font-mono text-sm font-bold text-gray-800 dark:text-white">:17488</div>
+                            </div>
+                            <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-white/3 p-3">
+                              <div class="font-mono text-[11px] text-gray-400">MAX CAPTURE</div>
+                              <div class="mt-0.5 font-mono text-sm font-bold text-gray-800 dark:text-white">500 events</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="lg:col-span-7 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-4 font-mono text-xs space-y-2">
+                          <div class="flex items-center justify-between text-[11px] text-gray-400 pb-2 border-b border-gray-200 dark:border-white/10">
+                            <span>CAPTURED SITE MAP (IN-SCOPE)</span>
+                            <span class="text-emerald-600 dark:text-emerald-400">● Recording</span>
+                          </div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 px-3 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-gray-700 dark:text-gray-200">GET</span>
+                              <span class="text-emerald-500 font-bold">200</span>
+                              <span class="truncate text-gray-700 dark:text-gray-200">/rest/products/search?q=juice</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                              <span class="text-gray-400">rust-proxy</span>
+                              <span class="rounded bg-primary-500/10 text-primary-600 dark:text-primary-300 px-1.5 py-0.5">DYNAMIC</span>
+                            </div>
+                          </div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 px-3 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-gray-700 dark:text-gray-200">POST</span>
+                              <span class="text-emerald-500 font-bold">200</span>
+                              <span class="truncate text-gray-700 dark:text-gray-200">/api/Users</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                              <span class="text-gray-400">playwright</span>
+                              <span class="rounded bg-primary-500/10 text-primary-600 dark:text-primary-300 px-1.5 py-0.5">JSON BODY</span>
+                            </div>
+                          </div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 px-3 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-gray-700 dark:text-gray-200">GET</span>
+                              <span class="text-amber-500 font-bold">401</span>
+                              <span class="truncate text-gray-700 dark:text-gray-200">/api/BasketItems/9</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                              <span class="text-gray-400">rust-discover</span>
+                              <span class="rounded bg-primary-500/10 text-primary-600 dark:text-primary-300 px-1.5 py-0.5">AUTH WALL</span>
+                            </div>
+                          </div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 px-3 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <span class="rounded bg-gray-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-gray-700 dark:text-gray-200">PUT</span>
+                              <span class="text-emerald-500 font-bold">200</span>
+                              <span class="truncate text-gray-700 dark:text-gray-200">/api/Feedbacks/42</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                              <span class="text-gray-400">har-import</span>
+                              <span class="rounded bg-primary-500/10 text-primary-600 dark:text-primary-300 px-1.5 py-0.5">ID SEGMENT</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 2. Probing -->
+                      <div data-tool-panel="probing" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                          <div class="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1 font-mono text-xs font-medium text-orange-600 dark:text-orange-300">
+                            Phase 2 · LogicRouter + Runners
+                          </div>
+                          <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                            Deterministic Endpoint Routing &amp; SQL Probing
+                          </h3>
+                          <p class="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                            Static assets are filtered out automatically. Query
+                            parameters, JSON bodies, and ID path segments are
+                            dispatched to SQLMap, the Rust fast injector, and
+                            OWASP ZAP—clamped by server risk limits.
+                          </p>
+                          <div class="rounded-xl border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-white/3 p-3 font-mono text-[11px] text-gray-600 dark:text-gray-300 space-y-1">
+                            <div>AISEC_MAX_SQLMAP_RISK = 1</div>
+                            <div>AISEC_MAX_SQLMAP_LEVEL = 1</div>
+                          </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-2.5">
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="rounded px-2 py-0.5 font-mono text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">CRITICAL</span>
+                              <span class="font-mono text-[11px] text-gray-400">Deduplicated · Evidence Attached</span>
+                            </div>
+                            <div class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">SQL Injection (Error &amp; Boolean-based)</div>
+                            <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">Parameter `q` at /rest/products/search verified by sqlmap + rust-inject</div>
+                          </div>
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="rounded px-2 py-0.5 font-mono text-[10px] font-bold bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">HIGH</span>
+                              <span class="font-mono text-[11px] text-gray-400">Deduplicated · Evidence Attached</span>
+                            </div>
+                            <div class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">Broken Object Level Authorization Check</div>
+                            <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">ID path /api/BasketItems/9 returned user record with swapped bearer token</div>
+                          </div>
+                          <div class="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="rounded px-2 py-0.5 font-mono text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">MEDIUM</span>
+                              <span class="font-mono text-[11px] text-gray-400">Deduplicated · Evidence Attached</span>
+                            </div>
+                            <div class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">Permissive CORS &amp; Missing Security Headers</div>
+                            <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">Reported by OWASP ZAP passive/active rule normalization</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 3. Vault -->
+                      <div data-tool-panel="vault" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                          <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-600 dark:text-amber-300">
+                            State · WAITING_CRUCIAL_KEY
+                          </div>
+                          <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                            Automated Auth Pause &amp; AES-256-GCM Vault
+                          </h3>
+                          <p class="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                            When Phase 1 hits 401/403 responses or password
+                            forms, the pipeline pauses cleanly so you can supply
+                            Bearer tokens, cookies, or login credentials—ephemeral
+                            in Redis or encrypted in Postgres.
+                          </p>
+                        </div>
+                        <div class="lg:col-span-7 rounded-xl border border-amber-500/30 bg-amber-50/40 dark:bg-[#11161E] p-4 space-y-3">
+                          <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-800 dark:text-white">
+                              Crucial Key Required to Continue Phase 2
+                            </span>
+                            <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                              401 Triggered
+                            </span>
+                          </div>
+                          <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="rounded-lg border-2 border-primary-500 bg-white dark:bg-black/30 p-3">
+                              <div class="font-semibold text-gray-800 dark:text-white">Ephemeral (Redis TTL)</div>
+                              <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                                Encrypted in memory and wiped immediately after scan completion.
+                              </div>
+                            </div>
+                            <div class="rounded-lg border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/3 p-3">
+                              <div class="font-semibold text-gray-800 dark:text-white">Persistent Vault</div>
+                              <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                                AES-256-GCM encrypted project key reusable across future scans.
+                              </div>
+                            </div>
+                          </div>
+                          <div class="rounded-lg bg-gray-950 px-3 py-2 font-mono text-[11px] text-gray-300">
+                            Authorization: Bearer <span class="text-primary-400">***REDACTED***</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 4. Load -->
+                      <div data-tool-panel="load" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-600 dark:text-emerald-300">
+                            Runner · k6 Load Engine
+                          </div>
+                          <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                            Scope-Clamped High-Concurrency Benchmarking
+                          </h3>
+                          <p class="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                            Auto-generates k6 scripts against verified endpoints
+                            inside your authorized scope. Configurable ramp
+                            steps, virtual users, and timeouts keep staging
+                            targets safe while exposing bottlenecks.
+                          </p>
+                        </div>
+                        <div class="lg:col-span-7 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-4 space-y-3">
+                          <div class="grid grid-cols-3 gap-2.5">
+                            <div class="rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 p-3">
+                              <div class="text-[11px] text-gray-400">Virtual Users</div>
+                              <div class="mt-1 font-mono text-base font-bold text-gray-800 dark:text-white">500 VUs</div>
+                            </div>
+                            <div class="rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 p-3">
+                              <div class="text-[11px] text-gray-400">p95 Response</div>
+                              <div class="mt-1 font-mono text-base font-bold text-gray-800 dark:text-white">84.2 ms</div>
+                            </div>
+                            <div class="rounded-lg bg-white dark:bg-black/30 border border-gray-100 dark:border-white/5 p-3">
+                              <div class="text-[11px] text-gray-400">Failed Reqs</div>
+                              <div class="mt-1 font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">0.00%</div>
+                            </div>
+                          </div>
+                          <div class="rounded-lg bg-gray-950 p-3 font-mono text-[11px] text-gray-300 space-y-1">
+                            <div class="text-gray-500">// Clamped by ScopeGuard.clamp_k6_params()</div>
+                            <div>http_req_duration...: avg=34.1ms min=6.2ms med=21.8ms p(90)=68.4ms p(95)=84.2ms</div>
+                            <div>http_reqs...........: 44,400 (1,480/s) · checks: 100.00% passed</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 5. Export -->
+                      <div data-tool-panel="export" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                          <div class="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 font-mono text-xs font-medium text-primary-600 dark:text-primary-300">
+                            Stage 06 · AI Report Builder
+                          </div>
+                          <h3 class="text-lg font-bold text-gray-800 dark:text-white">
+                            Grounded Multi-Format Document Export
+                          </h3>
+                          <p class="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                            Synthesizes executive summaries, CVSS/severity
+                            tables, HTTP evidence, and remediation guidance
+                            using your own OpenAI-compatible or local Ollama
+                            endpoint in English or Bahasa Indonesia.
+                          </p>
+                        </div>
+                        <div class="lg:col-span-7 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#11161E] p-4 space-y-3">
+                          <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="rounded-lg border border-primary-500 bg-primary-500/10 p-2.5 font-mono text-center font-semibold text-primary-600 dark:text-primary-300">Markdown (.md)</div>
+                            <div class="rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 p-2.5 font-mono text-center font-semibold text-gray-700 dark:text-gray-200">PDF (ReportLab)</div>
+                            <div class="rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 p-2.5 font-mono text-center font-semibold text-gray-700 dark:text-gray-200">Word (.docx)</div>
+                          </div>
+                          <div class="rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 p-3.5 text-xs space-y-1.5">
+                            <div class="font-mono text-[11px] text-gray-400">exports/doc_9adf02f307d7.pdf · Language: id / en</div>
+                            <div class="font-semibold text-gray-800 dark:text-white"># Security &amp; Performance Audit Report</div>
+                            <p class="text-gray-500 dark:text-gray-400 leading-5">
+                              1. Executive Summary — 12 verified findings across
+                              42 endpoints (2 High, 4 Medium). Peak throughput
+                              reached 1,480 req/s with 84.2ms p95 latency...
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="mt-8 text-center">
+                  <h3 data-tool-title class="mb-2 text-xl font-bold text-gray-800 dark:text-white/90">
+                    Capture live traffic and build a complete site map
+                  </h3>
+                  <p data-tool-desc class="max-w-xl mx-auto mb-6 text-sm leading-6 text-gray-500 dark:text-gray-400">
+                    Combine Playwright browser automation, a fast Rust crawler,
+                    live HTTP/CONNECT proxy interception on port 17488, and
+                    HAR/Burp traffic imports.
+                  </p>
+                  <a
+                    href="/#install"
+                    class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white transition-colors rounded-full bg-primary-500 hover:bg-primary-600"
+                  >
+                    Deploy with Docker
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Benefits Grid & Quick Install -->
+          <section id="benefits" class="bg-gray-900 py-14 md:py-28">
+            <div class="wrapper">
+              <div class="max-w-2xl mx-auto mb-12 text-center">
+                <h2 class="max-w-xl mx-auto mb-3 font-bold text-center text-white dark:text-white/90 text-3xl md:text-title-lg">
+                  Built for Full Control &amp; Self-Hosted Security
+                </h2>
+                <p class="max-w-2xl mx-auto text-base font-normal leading-6 text-white/60">
+                  Keep sensitive traffic, test credentials, and scan telemetry
+                  inside your own Docker network—with DevTools-grade inspection
+                  and zero SaaS lock-in.
+                </p>
+              </div>
+              <div class="max-w-[1008px] mx-auto">
+                <div class="grid lg:grid-cols-12 gap-8">
+                  <!-- Card 1 -->
+                  <div class="lg:col-span-6">
+                    <div class="relative flex flex-col justify-between bg-primary-500 rounded-[20px] p-8 md:p-11 h-full overflow-hidden">
+                      <div class="max-w-md mb-10">
+                        <h3 class="font-bold text-white text-2xl md:text-3xl mb-4">
+                          Inspect Errors &amp; Traffic Like Browser DevTools
+                        </h3>
+                        <p class="text-base text-white/80 leading-relaxed">
+                          Filter findings by severity or engine, replay requests
+                          in the built-in Repeater, decode Base64/Hex/URL
+                          payloads, and diff responses side-by-side.
+                        </p>
+                      </div>
+                      <div class="relative">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                          <span class="floating-1 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                            <span class="size-1.5 rounded-full bg-white"></span>
+                            Repeater
+                          </span>
+                          <span class="floating-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                            <span class="size-1.5 rounded-full bg-amber-300"></span>
+                            Decoder
+                          </span>
+                          <span class="floating-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                            <span class="size-1.5 rounded-full bg-emerald-300"></span>
+                            Comparer
+                          </span>
+                        </div>
+                        <div class="rounded-2xl bg-gray-950/90 border border-white/15 p-4 font-mono text-xs text-gray-200 space-y-2.5 shadow-xl">
+                          <div class="flex items-center justify-between text-[11px] text-gray-400 border-b border-white/10 pb-2">
+                            <span>Network · Repeater</span>
+                            <span class="text-emerald-400">200 OK · 19ms</span>
+                          </div>
+                          <div class="text-[11px] text-rose-300">
+                            GET /rest/products/search?q=apple%27%20OR%201=1--
+                          </div>
+                          <div class="rounded-lg bg-black/50 p-2.5 text-[11px] text-gray-300 leading-5">
+                            <div>Content-Type: application/json</div>
+                            <div class="text-amber-300">Matched SQL error signature (SQLite/Sequelize)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="lg:col-span-6">
+                    <div class="benefits-bg rounded-[20px] p-8 md:p-11 h-full flex flex-col justify-between overflow-hidden">
+                      <div class="rounded-2xl bg-gray-950/90 border border-white/20 p-5 font-mono text-xs text-gray-200 space-y-3 mb-8 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                          <span class="text-emerald-400 font-semibold">ScopeGuard · Enforced</span>
+                          <span class="rounded bg-white/10 px-2 py-0.5 text-[10px]">AES-256-GCM</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]">
+                          <div class="flex justify-between">
+                            <span class="text-gray-400">Allowed Scope</span>
+                            <span class="text-white">*.internal.local</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-gray-400">Crucial Key</span>
+                            <span class="text-amber-300">Ephemeral (Redis TTL)</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-gray-400">Log Redactor</span>
+                            <span class="text-rose-300">***REDACTED***</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 class="font-bold text-white text-2xl md:text-3xl mb-4">
+                          Strict Scope Guard &amp; Secret Redaction
+                        </h3>
+                        <p class="text-base text-white/85 leading-relaxed">
+                          Every crawler, proxy capture, and SQL probe stays
+                          bounded to your confirmed target scope while
+                          LogRedactor masks tokens, cookies, and passwords
+                          across every log stream.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Quick Install -->
+                  <div id="install" class="lg:col-span-12 scroll-mt-24">
+                    <div class="lg:px-12 p-8 bg-gradient-to-br from-[#2C0B14] via-[#1C0D18] to-[#131826] border border-red-500/20 lg:p-12 relative rounded-[20px] h-full grid lg:grid-cols-12 gap-8 items-center">
+                      <div class="lg:col-span-6 relative z-10">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/15 px-3 py-1 font-mono text-[11px] font-medium text-red-200 mb-4">
+                          Pre-Built GHCR Images · Zero Source Build
+                        </div>
+                        <h3 class="font-bold text-white text-2xl md:text-3xl mb-4">
+                          Deploy the Full Stack in Minutes
+                        </h3>
+                        <p class="text-base text-white/75 mb-6 leading-relaxed">
+                          Spin up Next.js UI, FastAPI + Taskiq worker, Rust
+                          HTTP/CONNECT proxy, Rust runners (k6 &amp; sqlmap),
+                          OWASP ZAP, PostgreSQL, and Redis on collision-free
+                          ports.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+                          <div class="rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+                            <div class="text-red-300 font-bold">:17400</div>
+                            <div class="text-[11px] text-white/60">Web UI</div>
+                          </div>
+                          <div class="rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+                            <div class="text-red-300 font-bold">:17410</div>
+                            <div class="text-[11px] text-white/60">API + WS</div>
+                          </div>
+                          <div class="rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+                            <div class="text-red-300 font-bold">:17488</div>
+                            <div class="text-[11px] text-white/60">Live Proxy</div>
+                          </div>
+                          <div class="rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+                            <div class="text-red-300 font-bold">:17430</div>
+                            <div class="text-[11px] text-white/60">Test Target</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="lg:col-span-6 relative z-10 space-y-4">
+                        <div class="rounded-2xl border border-white/15 bg-black/50 p-4">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-[11px] text-white/60">Option 1 · One-Line Install</span>
+                            <button
+                              type="button"
+                              data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash"
+                              class="flex gap-1 items-center hover:text-white text-gray-300 bg-white/5 h-8 rounded-full px-3 py-1.5 border border-white/10 font-medium text-xs"
+                            >
+                              <span data-copy-label>Copy</span>
+                            </button>
+                          </div>
+                          <code class="block font-mono text-xs text-red-200 break-all leading-6">
+                            curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash
+                          </code>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/15 bg-black/50 p-4">
+                          <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-[11px] text-white/60">Option 2 · Pre-Built Docker Compose</span>
+                            <button
+                              type="button"
+                              data-copy="docker compose -f docker-compose.dist.yml up -d"
+                              class="flex gap-1 items-center hover:text-white text-gray-300 bg-white/5 h-8 rounded-full px-3 py-1.5 border border-white/10 font-medium text-xs"
+                            >
+                              <span data-copy-label>Copy</span>
+                            </button>
+                          </div>
+                          <code class="block font-mono text-xs text-emerald-200 break-all leading-6">
+                            docker compose -f docker-compose.dist.yml up -d
+                          </code>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                          <a
+                            href="https://github.com/khidir05/aisec"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-medium inline-flex items-center justify-center text-sm text-white rounded-full bg-primary-500 hover:bg-primary-600 transition py-3 px-6"
+                          >
+                            View on GitHub
+                          </a>
+                          <span class="text-xs text-white/50 font-mono">ghcr.io/khidir05/aisec-*</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ Accordion -->
+          <section id="faq" class="py-14 md:py-28 dark:bg-[#171f2e] scroll-mt-20">
+            <div class="wrapper">
+              <div class="max-w-2xl mx-auto mb-12 text-center">
+                <h2 class="mb-3 font-bold text-center text-gray-800 text-3xl dark:text-white/90 md:text-title-lg">
+                  Frequently Asked Questions
+                </h2>
+                <p class="max-w-md mx-auto leading-6 text-gray-500 dark:text-gray-400">
+                  Everything you need to know about self-hosting, scope
+                  guardrails, Crucial Key governance, and AI report exports.
+                </p>
+              </div>
+              <div class="max-w-[680px] mx-auto">
+                <div class="space-y-4">
+                  <div data-faq-item class="pb-5 border-b border-gray-200 dark:border-gray-800">
+                    <button type="button" data-faq-trigger aria-expanded="true" class="flex items-center justify-between w-full text-left">
+                      <span class="text-lg font-medium text-gray-800 dark:text-white/90">
+                        How does aisec handle authentication walls during a scan?
+                      </span>
+                      <span class="flex-shrink-0 ml-6 text-gray-400">
+                        <svg data-faq-minus width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M5 11.9194V13.9194H19V11.9194H5Z" fill="currentColor" /></svg>
+                        <svg data-faq-plus class="hidden" width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M11 11.9194V5.91943H13V11.9194H19V13.9194H13V19.9194H11V13.9194H5V11.9194H11Z" fill="currentColor" /></svg>
+                      </span>
+                    </button>
+                    <div data-faq-body class="mt-4">
+                      <p class="text-base leading-7 text-gray-500 dark:text-gray-400">
+                        During Phase 1 discovery, LogicRouter automatically
+                        detects HTTP 401/403 responses, auth redirects, or
+                        password forms and transitions the scan into
+                        WAITING_CRUCIAL_KEY. You can supply Bearer tokens,
+                        cookies, custom headers, or login credentials in
+                        Ephemeral mode (stored in Redis with a TTL and wiped
+                        after the scan) or Persistent mode (encrypted with
+                        AES-256-GCM).
+                      </p>
+                    </div>
+                  </div>
+
+                  <div data-faq-item class="pb-5 border-b border-gray-200 dark:border-gray-800">
+                    <button type="button" data-faq-trigger aria-expanded="false" class="flex items-center justify-between w-full text-left">
+                      <span class="text-lg font-medium text-gray-800 dark:text-white/90">
+                        Is aisec completely self-hosted? Where does my scan data go?
+                      </span>
+                      <span class="flex-shrink-0 ml-6 text-gray-400">
+                        <svg data-faq-minus class="hidden" width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M5 11.9194V13.9194H19V11.9194H5Z" fill="currentColor" /></svg>
+                        <svg data-faq-plus width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M11 11.9194V5.91943H13V11.9194H19V13.9194H13V19.9194H11V13.9194H5V11.9194H11Z" fill="currentColor" /></svg>
+                      </span>
+                    </button>
+                    <div data-faq-body class="hidden mt-4">
+                      <p class="text-base leading-7 text-gray-500 dark:text-gray-400">
+                        Yes. The entire stack—Next.js frontend, FastAPI + Taskiq
+                        backend, PostgreSQL, Redis, OWASP ZAP, Rust HTTP/CONNECT
+                        proxy, and Rust runners—runs inside your own Docker
+                        network. For AI-assisted document export, you configure
+                        your own AI endpoint URL and API key in Settings,
+                        including local models via Ollama.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div data-faq-item class="pb-5 border-b border-gray-200 dark:border-gray-800">
+                    <button type="button" data-faq-trigger aria-expanded="false" class="flex items-center justify-between w-full text-left">
+                      <span class="text-lg font-medium text-gray-800 dark:text-white/90">
+                        Which security and load-testing engines are included?
+                      </span>
+                      <span class="flex-shrink-0 ml-6 text-gray-400">
+                        <svg data-faq-minus class="hidden" width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M5 11.9194V13.9194H19V11.9194H5Z" fill="currentColor" /></svg>
+                        <svg data-faq-plus width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M11 11.9194V5.91943H13V11.9194H19V13.9194H13V19.9194H11V13.9194H5V11.9194H11Z" fill="currentColor" /></svg>
+                      </span>
+                    </button>
+                    <div data-faq-body class="hidden mt-4">
+                      <p class="text-base leading-7 text-gray-500 dark:text-gray-400">
+                        aisec orchestrates headless Playwright browser crawling,
+                        a high-speed Rust HTTP crawler and fast injector, live
+                        HTTP/CONNECT proxy capture (port 17488), Burp XML / HAR
+                        traffic import, OWASP ZAP scanning, SQLMap probing, and
+                        k6 load testing—all normalized into one DevTools-style
+                        report.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div data-faq-item class="pb-5 border-b border-gray-200 dark:border-gray-800">
+                    <button type="button" data-faq-trigger aria-expanded="false" class="flex items-center justify-between w-full text-left">
+                      <span class="text-lg font-medium text-gray-800 dark:text-white/90">
+                        How does aisec prevent out-of-scope scanning or runaway load tests?
+                      </span>
+                      <span class="flex-shrink-0 ml-6 text-gray-400">
+                        <svg data-faq-minus class="hidden" width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M5 11.9194V13.9194H19V11.9194H5Z" fill="currentColor" /></svg>
+                        <svg data-faq-plus width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M11 11.9194V5.91943H13V11.9194H19V13.9194H13V19.9194H11V13.9194H5V11.9194H11Z" fill="currentColor" /></svg>
+                      </span>
+                    </button>
+                    <div data-faq-body class="hidden mt-4">
+                      <p class="text-base leading-7 text-gray-500 dark:text-gray-400">
+                        Every scan requires explicit authorization confirmation
+                        and passes through ScopeGuard, which restricts crawling,
+                        proxy recording, and probing to your configured hosts,
+                        base URLs, or wildcards. Runner limits such as
+                        AISEC_MAX_K6_VUS, AISEC_MAX_K6_DURATION_SECONDS,
+                        AISEC_MAX_SQLMAP_RISK, and AISEC_MAX_SQLMAP_LEVEL are
+                        strictly clamped.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div data-faq-item class="pb-5 border-b border-gray-200 dark:border-gray-800">
+                    <button type="button" data-faq-trigger aria-expanded="false" class="flex items-center justify-between w-full text-left">
+                      <span class="text-lg font-medium text-gray-800 dark:text-white/90">
+                        What ports does aisec use and what formats can it export?
+                      </span>
+                      <span class="flex-shrink-0 ml-6 text-gray-400">
+                        <svg data-faq-minus class="hidden" width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M5 11.9194V13.9194H19V11.9194H5Z" fill="currentColor" /></svg>
+                        <svg data-faq-plus width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M11 11.9194V5.91943H13V11.9194H19V13.9194H13V19.9194H11V13.9194H5V11.9194H11Z" fill="currentColor" /></svg>
+                      </span>
+                    </button>
+                    <div data-faq-body class="hidden mt-4">
+                      <p class="text-base leading-7 text-gray-500 dark:text-gray-400">
+                        aisec uses collision-free default ports: 17400 for the
+                        Web UI, 17410 for FastAPI + WebSockets, 17488 for the
+                        Live Traffic Proxy, and 17430 for the optional Juice
+                        Shop test target. Finished reports can be exported in
+                        Markdown (.md), PDF (.pdf via ReportLab), and Word
+                        (.docx) in English or Bahasa Indonesia.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative overflow-hidden bg-gray-900">
+          <span class="absolute top-0 -translate-x-1/2 left-1/2 pointer-events-none">
+            <svg width="1260" height="457" viewBox="0 0 1260 457" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#filter0_f_footer)">
+                <circle cx="630" cy="-173.299" r="230" fill="#EF4444" />
+              </g>
+              <defs>
+                <filter id="filter0_f_footer" x="0" y="-803.299" width="1260" height="1260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                  <feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur_footer" />
+                </filter>
+              </defs>
+            </svg>
+          </span>
+          <div class="relative z-10 py-16 xl:py-24">
+            <div class="container px-5 mx-auto sm:px-7">
+              <div class="grid gap-y-10 gap-x-8 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                  <a href="/" class="inline-block mb-6">
+                    <img src="/images/logo/8.png" alt="aisec logo" class="h-9 w-auto" width="120" height="36" />
+                  </a>
+                  <p class="block text-sm leading-6 text-gray-400 mb-8 max-w-sm">
+                    Self-hosted automated application security and performance
+                    testing platform with live proxy capture, SQL injection
+                    probing, k6 load testing, and AI-assisted document export.
+                  </p>
+                  <div class="flex items-center gap-3">
+                    <a
+                      href="https://github.com/khidir05/aisec"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="aisec on GitHub"
+                      class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:border-primary-500/60 hover:text-white"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 17" fill="none">
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M8.00009 1.25293C6.10091 1.25392 4.264 1.92657 2.81783 3.15061C1.37166 4.37465 0.410521 6.07027 0.106282 7.93426C-0.197957 9.79825 0.174536 11.7091 1.15717 13.325C2.13979 14.941 3.66848 16.1568 5.46987 16.7549C5.86729 16.8287 6.01698 16.5824 6.01698 16.3729C6.01698 16.1635 6.00903 15.5563 6.00638 14.8924C3.78085 15.3732 3.31057 13.9533 3.31057 13.9533C2.9476 13.0312 2.42301 12.7889 2.42301 12.7889C1.69706 12.2962 2.47733 12.3054 2.47733 12.3054C3.28143 12.3621 3.70402 13.1261 3.70402 13.1261C4.41672 14.3418 5.57585 13.9901 6.03155 13.7847C6.10309 13.2696 6.31107 12.9193 6.54025 12.7204C4.76247 12.5202 2.89461 11.8378 2.89461 8.78988C2.88359 7.9994 3.1786 7.23496 3.71859 6.65472C3.63646 6.4545 3.36224 5.64575 3.79675 4.54722C3.79675 4.54722 4.46839 4.33383 5.99712 5.36256C7.30836 5.00601 8.69183 5.00601 10.0031 5.36256C11.5305 4.33383 12.2008 4.54722 12.2008 4.54722C12.6366 5.64312 12.3624 6.45187 12.2803 6.65472C12.822 7.23506 13.1176 8.00083 13.1056 8.79251C13.1056 11.8471 11.2337 12.5202 9.45331 12.7164C9.73945 12.964 9.99512 13.4475 9.99512 14.1903C9.99512 15.2546 9.98585 16.1108 9.98585 16.3729C9.98585 16.585 10.1302 16.8326 10.5356 16.7549C12.3372 16.1567 13.866 14.9407 14.8487 13.3245C15.8313 11.7082 16.2036 9.79713 15.899 7.93296C15.5944 6.0688 14.6328 4.37317 13.1861 3.14933C11.7395 1.9255 9.90215 1.25329 8.00274 1.25293H8.00009Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <span>github.com/khidir05/aisec</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                  <div class="grid sm:grid-cols-3 gap-7">
+                    <div>
+                      <span class="block mb-5 text-sm font-medium text-white/90">Platform</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/" class="text-sm font-normal text-gray-400 transition hover:text-white">Overview</a>
+                        <a href="/#features" class="text-sm font-normal text-gray-400 transition hover:text-white">Core Features</a>
+                        <a href="/#tools" class="text-sm font-normal text-gray-400 transition hover:text-white">Security Tools</a>
+                        <a href="/#benefits" class="text-sm font-normal text-gray-400 transition hover:text-white">Architecture</a>
+                        <a href="/#faq" class="text-sm font-normal text-gray-400 transition hover:text-white">FAQ</a>
+                      </nav>
+                    </div>
+                    <div>
+                      <span class="block mb-5 text-sm font-medium text-white/90">Capabilities</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/#tools" class="text-sm font-normal text-gray-400 transition hover:text-white">Live Traffic Proxy</a>
+                        <a href="/#tools" class="text-sm font-normal text-gray-400 transition hover:text-white">SQL &amp; Web Probing</a>
+                        <a href="/#features" class="text-sm font-normal text-gray-400 transition hover:text-white">Crucial Key Vault</a>
+                        <a href="/#tools" class="text-sm font-normal text-gray-400 transition hover:text-white">k6 Load Engine</a>
+                        <a href="/#tools" class="text-sm font-normal text-gray-400 transition hover:text-white">AI Report Export</a>
+                      </nav>
+                    </div>
+                    <div>
+                      <span class="relative block mb-5 text-sm font-medium text-white/90">Resources</span>
+                      <nav class="flex flex-col space-y-3">
+                        <a href="/#install" class="text-sm font-normal text-gray-400 transition hover:text-white">Quick Install</a>
+                        <a href="https://github.com/khidir05/aisec" target="_blank" rel="noopener noreferrer" class="text-sm font-normal text-gray-400 transition hover:text-white">Documentation</a>
+                        <a href="/contact" class="text-sm font-normal text-gray-400 transition hover:text-white">Contact</a>
+                        <a href="/privacy" class="text-sm font-normal text-gray-400 transition hover:text-white">Security &amp; Privacy</a>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                  <span class="block mb-4 text-sm font-medium text-white/90">Quick Self-Host</span>
+                  <p class="block mb-4 text-sm text-gray-400">
+                    Start the full Docker stack with pre-built images on collision-free ports.
+                  </p>
+                  <div class="rounded-2xl border border-gray-800 bg-black/40 p-3.5">
+                    <code class="block font-mono text-xs text-gray-300 break-all leading-5">
+                      curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash
+                    </code>
+                    <div class="mt-3 flex items-center justify-between">
+                      <span class="text-[11px] font-mono text-gray-500">UI :17400 · Proxy :17488</span>
+                      <button
+                        type="button"
+                        data-copy="curl -fsSL https://raw.githubusercontent.com/khidir05/aisec/main/install.sh | bash"
+                        class="flex gap-1 items-center hover:text-white text-gray-300 bg-white/5 h-8 rounded-full px-3 py-1.5 border border-white/10 font-medium text-xs"
+                      >
+                        <span data-copy-label>Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-gray-800">
+            <div class="container relative z-10 px-5 mx-auto sm:px-7">
+              <div class="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+                <p class="text-sm text-gray-500">
+                  &copy; <span data-year>2026</span> aisec — Automated Inspection &amp; Security.
+                </p>
+                <p class="text-xs text-gray-500">Self-hosted Web + Docker Workbench</p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

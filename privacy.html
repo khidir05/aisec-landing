@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security &amp; Privacy | aisec</title>
+    <meta
+      name="description"
+      content="Local-first data ownership, AES-256-GCM Crucial Key encryption, LogRedactor, and ScopeGuard architecture of aisec."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/images/logo/logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col">
+    <div class="isolate flex flex-col flex-1">
+      <div class="dark:bg-[#101828] flex flex-col flex-1">
+        <header class="bg-white dark:bg-dark-primary border-b dark:border-gray-800 border-gray-100 sticky top-0 z-50 py-2 lg:py-4">
+          <div class="px-4 sm:px-6 lg:px-7">
+            <div class="grid grid-cols-2 items-center lg:grid-cols-[1fr_auto_1fr]">
+              <div class="flex items-center">
+                <a href="/" class="flex items-end gap-2">
+                  <img src="/images/logo/7.png" class="block dark:hidden h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                  <img src="/images/logo/8.png" class="hidden dark:block h-9 w-auto" alt="aisec Logo" width="120" height="36" />
+                </a>
+              </div>
+              <nav class="hidden lg:flex lg:items-center bg-[#F9FAFB] dark:bg-white/3 rounded-full p-1 max-h-fit">
+                <a href="/" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Home</a>
+                <a href="/#features" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Features</a>
+                <a href="/#tools" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Security Tools</a>
+                <a href="/#benefits" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Architecture</a>
+                <a href="/#faq" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">FAQ</a>
+                <a href="/contact" class="text-gray-500 dark:text-gray-400 text-sm px-4 py-1.5 rounded-full hover:text-primary-500 font-medium">Contact</a>
+              </nav>
+              <div class="flex items-center gap-3 justify-self-end">
+                <button type="button" data-theme-toggle aria-label="Toggle color theme" class="inline-flex items-center justify-center rounded-full size-10 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:text-primary-500 transition">
+                  <svg class="block dark:hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                  <svg class="hidden dark:block size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+                </button>
+                <a href="/#install" class="hidden lg:inline-flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 transition px-4 py-2 text-xs font-medium text-white">Self-Host</a>
+                <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu" class="order-last shrink-0 inline-flex items-center justify-center p-2 rounded-md text-gray-500 dark:text-gray-400 lg:hidden">
+                  <svg data-mobile-icon-open width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                  <svg data-mobile-icon-close class="hidden" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div data-mobile-menu class="hidden lg:hidden h-screen absolute top-full bg-white dark:bg-dark-primary w-full border-b border-gray-200 dark:border-gray-800">
+            <div class="pt-3 pb-3 space-y-1 px-4 sm:px-6">
+              <a href="/" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Home</a>
+              <a href="/#features" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Features</a>
+              <a href="/#tools" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Security Tools</a>
+              <a href="/#benefits" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Architecture</a>
+              <a href="/#faq" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">FAQ</a>
+              <a href="/contact" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-500 dark:text-gray-300">Contact</a>
+            </div>
+          </div>
+        </header>
+
+        <main class="isolate flex-1 flex flex-col">
+          <section class="py-20">
+            <div class="wrapper">
+              <div class="max-w-[800px] mx-auto">
+                <p class="text-gray-500 dark:text-gray-400 font-medium mb-2">
+                  Self-Hosted Architecture
+                </p>
+                <h1 class="mb-10 text-4xl font-semibold text-gray-800 dark:text-white/90">
+                  Security &amp; Privacy Model
+                </h1>
+                <div class="space-y-8 text-gray-500 dark:text-gray-400 leading-7">
+                  <div>
+                    <h2 class="mb-3 text-2xl font-semibold text-gray-800 dark:text-white/90">
+                      1. Local-First Data Ownership
+                    </h2>
+                    <p>
+                      aisec is designed to run entirely inside your own Docker
+                      infrastructure. Scan jobs, discovered endpoints, network
+                      captures, findings, and exported documents are stored in
+                      your own PostgreSQL, Redis, and local export volumes—never
+                      sent to a central SaaS server.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 class="mb-3 text-2xl font-semibold text-gray-800 dark:text-white/90">
+                      2. Crucial Key Governance &amp; Redaction
+                    </h2>
+                    <p>
+                      Authentication secrets provided during
+                      <code class="font-mono text-sm text-primary-500">WAITING_CRUCIAL_KEY</code>
+                      are encrypted using AES-256-GCM. Ephemeral keys are stored
+                      in Redis with a TTL and automatically wiped upon scan
+                      completion. LogRedactor scrubs Bearer tokens, cookies, and
+                      passwords before logs are persisted or streamed over
+                      WebSockets.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 class="mb-3 text-2xl font-semibold text-gray-800 dark:text-white/90">
+                      3. Authorized Scope Enforcement
+                    </h2>
+                    <p>
+                      All discovery and probing modules validate target URLs
+                      against ScopeGuard and require explicit authorization
+                      confirmation before running tests. Private/loopback
+                      targets and runner intensity limits are controlled via
+                      environment configuration.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 class="mb-3 text-2xl font-semibold text-gray-800 dark:text-white/90">
+                      4. Configurable AI Endpoint
+                    </h2>
+                    <p>
+                      When generating audit documents, aisec sends findings
+                      context only to the AI endpoint configured in your
+                      instance settings, supporting self-hosted models (such as
+                      Ollama) as well as custom OpenAI-compatible providers.
+                    </p>
+                  </div>
+                  <div class="pt-2">
+                    <a href="/contact" class="text-primary-500 font-semibold hover:underline">
+                      Questions? Contact the maintainers &rarr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="bg-gray-900 border-t border-gray-800 py-6 text-center text-sm text-gray-500">
+          &copy; <span data-year>2026</span> aisec — Automated Inspection &amp; Security.
+        </footer>
+      </div>
+    </div>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>
